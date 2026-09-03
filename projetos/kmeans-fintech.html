@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clusterização K-Means em Fintech — Vinícius Guirra</title>
+<meta name="description" content="Segmentação de clientes de uma fintech por renda e idade, ligando cada cluster à taxa de pagamento de dívidas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links">
+      <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
+    </div>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="wrap reveal in">
+    <div class="card-cat">Machine Learning · Fintech</div>
+    <h1>Clusterização K-Means em Fintech</h1>
+    <div class="detail-meta"><span class="tag">Python</span><span class="tag">K-Means</span><span class="tag">Scikit-learn</span><span class="tag">Análise Exploratória</span></div>
+    <div class="detail-actions"><a class="btn btn-primary" href="https://github.com/viniciusguirra/k-means_Fintech" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+    <div class="disclaimer">Dados anonimizados, inclusive o nome da empresa, seguindo diretrizes de LGPD.</div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap detail-body">
+    <div>
+      <div class="detail-block reveal">
+        <h2>O problema</h2>
+        <p>Identificar perfis distintos de clientes de uma fintech (renda presumida e idade) e entender como cada perfil se relaciona com a taxa de pagamento de dívidas, para orientar decisões estratégicas de cobrança e retenção.</p>
+      </div>
+      <div class="detail-block reveal">
+        <h2>O que foi construído</h2>
+        <ul><li>Tratamento de nulos/duplicados e padronização das variáveis numéricas</li><li>Análise exploratória com gráficos de dispersão para identificar padrões iniciais</li><li>Método do Cotovelo (Elbow Method) para definir o número ideal de clusters (K=3)</li><li>Caracterização de cada cluster por renda, idade e taxa de pagamento</li></ul>
+      </div>
+      <div class="detail-block reveal">
+        <h2>Resultados</h2>
+        <ul><li>3 perfis de cliente claramente diferenciados por renda e idade</li><li>Recomendações estratégicas específicas por cluster para melhorar taxa de pagamento</li></ul>
+        
+      </div>
+      <div class="callout reveal">
+        <div class="callout-label">Aprendizado principal</div>
+        <p>O Método do Cotovelo evitou dois erros comuns: cluster demais, que perde interpretação, ou cluster de menos, que esconde perfis diferentes dentro do mesmo grupo.</p>
+      </div>
+    </div>
+    <aside class="detail-side reveal">
+      <h3>Stack técnica</h3>
+      <div class="tag-row"><span class="tag">Python</span><span class="tag">K-Means</span><span class="tag">Scikit-learn</span><span class="tag">Análise Exploratória</span></div>
+      <h3>Repositório</h3>
+      <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/viniciusguirra/k-means_Fintech</p>
+    </aside>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

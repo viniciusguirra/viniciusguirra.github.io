@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise de Churn — CRM de App de Delivery — Vinícius Guirra</title>
+<meta name="description" content="Pipeline de SQL a modelo preditivo de Churn, com dashboard interativo em Streamlit para apresentação dos resultados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links">
+      <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
+    </div>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="wrap reveal in">
+    <div class="card-cat">Data Science · Churn</div>
+    <h1>Análise de Churn — CRM de App de Delivery</h1>
+    <div class="detail-meta"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Scikit-learn</span><span class="tag">Plotly</span><span class="tag">Streamlit</span><span class="tag">Sweetviz</span></div>
+    <div class="detail-actions"><a class="btn btn-primary" href="https://github.com/viniciusguirra/churn_crm_analise" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+    
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap detail-body">
+    <div>
+      <div class="detail-block reveal">
+        <h2>O problema</h2>
+        <p>Entender por que clientes deixam de usar um app de delivery, a partir de dados transacionais e de cadastro, e construir um modelo capaz de estimar a probabilidade de Churn.</p>
+      </div>
+      <div class="detail-block reveal">
+        <h2>O que foi construído</h2>
+        <ul><li>Conexão via DBeaver, join de fato_churn e dim_clientes, limpeza e criação de variáveis (ex: dias_sem_transacionar)</li><li>Análise exploratória com Plotly Express e visualização prévia com Sweetviz</li><li>Análise de Information Value no Excel para medir influência de cada variável no Churn</li><li>Modelo de Regressão Logística com Scikit-learn, avaliado por acurácia, matriz de confusão e relatório de classificação</li><li>Dashboard interativo em Streamlit para apresentar os resultados de forma navegável</li></ul>
+      </div>
+      <div class="detail-block reveal">
+        <h2>Resultados</h2>
+        <ul><li>Pipeline completo, do SQL bruto ao dashboard, documentado e reprodutível</li><li>Identificação de dias_sem_transacionar como variável de maior poder preditivo</li></ul>
+        
+      </div>
+      <div class="callout reveal">
+        <div class="callout-label">Aprendizado principal</div>
+        <p>Information Value calculado antes de qualquer modelagem evita gastar tempo treinando modelo em cima de variável que não carrega sinal nenhum sobre o problema.</p>
+      </div>
+    </div>
+    <aside class="detail-side reveal">
+      <h3>Stack técnica</h3>
+      <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Scikit-learn</span><span class="tag">Plotly</span><span class="tag">Streamlit</span><span class="tag">Sweetviz</span></div>
+      <h3>Repositório</h3>
+      <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/viniciusguirra/churn_crm_analise</p>
+    </aside>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estudo do Perfil dos Clientes — Vinícius Guirra</title>
+<meta name="description" content="Um banco selecionou clientes para uma campanha de venda de investimento. Analisei quem eram esses clientes antes de qualquer modelo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links">
+      <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
+    </div>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="wrap reveal in">
+    <div class="card-cat">Analytics · Investimentos</div>
+    <h1>Estudo do Perfil dos Clientes</h1>
+    <div class="detail-meta"><span class="tag">Excel</span><span class="tag">EDA</span><span class="tag">Estatística descritiva/frequentista</span></div>
+    <div class="detail-actions"><a class="btn btn-primary" href="https://github.com/viniciusguirra/Estudo-do-Perfil-dos-Clientes" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+    
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap detail-body">
+    <div>
+      <div class="detail-block reveal">
+        <h2>O problema</h2>
+        <p>Um banco montou uma campanha para vender um produto de investimento e selecionou um grupo de clientes para abordar. Antes de qualquer coisa, precisava entender quem era esse grupo: idade, profissão, estado civil, formação, situação de crédito e uso de hipoteca ou empréstimo.</p>
+      </div>
+      <div class="detail-block reveal">
+        <h2>O que foi construído</h2>
+        <ul><li>Análise exploratória sobre idade, profissão, estado civil e formação dos clientes selecionados</li><li>Cruzamento com situação de crédito (hipoteca, empréstimo, inadimplência) e saldo em conta corrente</li><li>Levantamento de quantas ligações foram necessárias até obter resposta de cada cliente</li></ul>
+      </div>
+      <div class="detail-block reveal">
+        <h2>Resultados</h2>
+        <ul><li>76% dos clientes trabalham como administrador, operário, técnico ou em serviços gerais</li><li>56% são casados, e 62% têm até o ensino médio</li><li>84% têm até R$ 3.000 disponíveis em conta corrente, e só 2% têm mais de R$ 10.000</li><li>99% dos clientes selecionados não são devedores</li><li>82% precisaram de só 1 a 3 ligações até dar uma resposta sobre a compra do título</li></ul>
+        <div class="stat-grid"><div class="stat-box"><div class="num">76%</div><div class="lbl">em cargos administrativos/operacionais</div></div><div class="stat-box"><div class="num">56%</div><div class="lbl">são casados</div></div><div class="stat-box"><div class="num">84%</div><div class="lbl">até R$3.000 em conta corrente</div></div><div class="stat-box"><div class="num">99%</div><div class="lbl">não são devedores</div></div></div>
+      </div>
+      <div class="callout reveal">
+        <div class="callout-label">Aprendizado principal</div>
+        <p>O achado mais útil não veio de nenhum modelo: veio de perceber que a maioria dos clientes selecionados pra campanha tinha pouco saldo disponível pra investir. Antes de otimizar a abordagem de venda, valia perguntar como esse grupo foi escolhido em primeiro lugar.</p>
+      </div>
+    </div>
+    <aside class="detail-side reveal">
+      <h3>Stack técnica</h3>
+      <div class="tag-row"><span class="tag">Excel</span><span class="tag">EDA</span><span class="tag">Estatística descritiva/frequentista</span></div>
+      <h3>Repositório</h3>
+      <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/viniciusguirra/Estudo-do-Perfil-dos-Clientes</p>
+    </aside>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

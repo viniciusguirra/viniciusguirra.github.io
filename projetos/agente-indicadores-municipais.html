@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agente de Indicadores Municipais — Automação com n8n e LLM — Vinícius Guirra</title>
+<meta name="description" content="Pipeline de automação com IA para consultores de indicadores educacionais municipais: planilha bagunçada vira apresentação executiva em minutos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links">
+      <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
+    </div>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="wrap reveal in">
+    <div class="card-cat">Automação · IA · n8n</div>
+    <h1>Agente de Indicadores Municipais — Automação com n8n e LLM</h1>
+    <div class="detail-meta"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">MCP</span><span class="tag">Groq (Llama 3.3)</span><span class="tag">Google Drive/Sheets/Slides API</span><span class="tag">Automação de ETL</span></div>
+    <div class="detail-actions"></div>
+    
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap detail-body">
+    <div>
+      <div class="detail-block reveal">
+        <h2>O problema</h2>
+        <p>Consultores de indicadores municipais rodam entre prefeituras o dia inteiro, muitas vezes sem internet estável, e precisam entregar diagnósticos confiáveis para embasar pedido de recursos. O gargalo não é falta de dado, é o tempo para transformar planilha bagunçada em apresentação que um gestor entende de bate-olho.</p>
+      </div>
+      <div class="detail-block reveal">
+        <h2>O que foi construído</h2>
+        <ul><li>Consultor sobe o arquivo (CSV, XLSX ou JSON, em qualquer formato que a secretaria enviar) no Google Drive</li><li>4 workflows no n8n self-hosted (Docker), integrado a LLM via MCP: ingestão/normalização, geração de indicadores por componente curricular (Leitura, Matemática, Escrita, Fluência), relatório narrativo via Groq (Llama 3.3), e apresentação executiva via Google Slides API com template de 60 placeholders</li><li>Cada etapa tem validação determinística: a IA não inventa número, só narra o que já foi calculado</li></ul>
+      </div>
+      <div class="detail-block reveal">
+        <h2>Resultados</h2>
+        <ul><li>Migração de n8n Cloud para Docker após crashes de memória em lotes grandes</li><li>Resolução de bugs de fragmentação de credenciais e rate limit do Groq</li><li>Troca de arquitetura de AI Agent para Basic LLM Chain para contornar limitação de rate limit: decisão de engenharia, não só configuração</li></ul>
+        
+      </div>
+      <div class="callout reveal">
+        <div class="callout-label">Aprendizado principal</div>
+        <p>Separar 'cálculo determinístico' de 'narrativa gerada por IA' em etapas distintas do workflow é o que garante que o relatório final nunca tenha um número inventado pela IA.</p>
+      </div>
+    </div>
+    <aside class="detail-side reveal">
+      <h3>Stack técnica</h3>
+      <div class="tag-row"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">MCP</span><span class="tag">Groq (Llama 3.3)</span><span class="tag">Google Drive/Sheets/Slides API</span><span class="tag">Automação de ETL</span></div>
+      <p class="no-repo-note">Projeto de consultoria — o workflow roda em infraestrutura própria e não tem repositório de código público (é configuração de n8n, não um app tradicional).</p>
+    </aside>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

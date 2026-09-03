@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guirra Solution — Plataforma de Conciliação Financeira — Vinícius Guirra</title>
+<meta name="description" content="Pipeline Python que concilia 4 bases de meios de pagamento em 11 módulos, com dashboard interativo e relatório executivo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links">
+      <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
+    </div>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="wrap reveal in">
+    <div class="card-cat">Fintech · Conciliação Financeira</div>
+    <h1>Guirra Solution — Plataforma de Conciliação Financeira</h1>
+    <div class="detail-meta"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">openpyxl</span><span class="tag">Chart.js</span><span class="tag">ETL</span><span class="tag">Conciliação Financeira</span></div>
+    <div class="detail-actions"><a class="btn btn-primary" href="https://github.com/viniciusguirra/guirra-solution" target="_blank" rel="noopener">Ver código no GitHub</a></div>
+    <div class="disclaimer">Dados fictícios, gerados só para fins de estudo. Nenhum dado real foi usado.</div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap detail-body">
+    <div>
+      <div class="detail-block reveal">
+        <h2>O problema</h2>
+        <p>Simular, do zero, a operação de conciliação de uma adquirente de meios de pagamento: cruzar transações entre o sistema interno (ERP) e o extrato da adquirente, calcular MDR contratado vs. cobrado, monitorar chargebacks e aging de disputas, e calcular recebíveis líquidos. Tudo isso em 4 bases com formatos e granularidades diferentes.</p>
+      </div>
+      <div class="detail-block reveal">
+        <h2>O que foi construído</h2>
+        <ul><li>11 módulos de conciliação (M01–M11), cada um com chave primária e secundária de cruzamento e tolerância de divergência definida</li><li>Dicionário de MDR, tarifas e códigos de chargeback centralizado (M00)</li><li>Pipeline orquestrador em Python/Pandas que gera Excel com 20 abas formatadas</li><li>Dashboard interativo em HTML/CSS/JS puro (Chart.js), 8 abas temáticas, sem necessidade de servidor</li><li>Relatório executivo com achados priorizados (crítico/alto/médio) e ação recomendada por item</li></ul>
+      </div>
+      <div class="detail-block reveal">
+        <h2>Resultados</h2>
+        <ul><li>83.853 registros processados em 4 bases simultâneas</li><li>R$ 1.494.481,18 em TPV conciliado</li><li>Taxa de conciliação de 91,6% no módulo principal (M01)</li><li>R$ 500.764,72 em recebíveis líquidos calculados automaticamente</li><li>2.971 chargebacks com prazo vencido identificados como ponto crítico de atenção</li></ul>
+        <div class="stat-grid"><div class="stat-box"><div class="num">83.853</div><div class="lbl">registros processados</div></div><div class="stat-box"><div class="num">R$ 1,49M</div><div class="lbl">TPV conciliado</div></div><div class="stat-box"><div class="num">91,6%</div><div class="lbl">taxa de conciliação (M01)</div></div><div class="stat-box"><div class="num">11</div><div class="lbl">módulos de conciliação</div></div></div>
+      </div>
+      <div class="callout reveal">
+        <div class="callout-label">Aprendizado principal</div>
+        <p>A chave de conciliação teve que ser por par de bases, não uma chave única global. Foi isso que resolveu divergências de granularidade que uma junção simples não pegaria.</p>
+      </div>
+    </div>
+    <aside class="detail-side reveal">
+      <h3>Stack técnica</h3>
+      <div class="tag-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">openpyxl</span><span class="tag">Chart.js</span><span class="tag">ETL</span><span class="tag">Conciliação Financeira</span></div>
+      <h3>Repositório</h3>
+      <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/viniciusguirra/guirra-solution</p>
+    </aside>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
