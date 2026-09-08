@@ -9,6 +9,7 @@ import os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT_PROJETOS = os.path.join(ROOT, "projetos")
 
+GA_MEASUREMENT_ID = "G-6DSMZDEGWZ"  # Google Analytics 4; "" desliga o trecho
 GITHUB_USER = "viniciusguirra"
 LINKEDIN_URL = "https://www.linkedin.com/in/viniciusguirraanalistadedados/"
 GITHUB_URL = f"https://github.com/{GITHUB_USER}"
@@ -319,6 +320,20 @@ EXPERIENCE = [
 # TEMPLATES
 # ---------------------------------------------------------------------------
 
+def analytics():
+    if not GA_MEASUREMENT_ID:
+        return ""
+    return f"""<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={GA_MEASUREMENT_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+  gtag('config', '{GA_MEASUREMENT_ID}');
+</script>
+"""
+
+
 def head(title, desc, depth=0):
     prefix = "../" if depth else ""
     return f"""<!doctype html>
@@ -328,7 +343,7 @@ def head(title, desc, depth=0):
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{analytics()}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{prefix}css/style.css">
