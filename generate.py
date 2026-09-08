@@ -450,7 +450,15 @@ def build_index():
       </div>
     </div>
     <div class="hero-card reveal">
-      <img class="hero-photo" src="assets/foto-vinicius.jpg" alt="Foto de Vinícius Guirra" width="128" height="128">
+      <div class="hero-photo-stage">
+        <span class="halo"></span>
+        <span class="orbit orbit-1"><span class="star s1"></span><span class="star s2"></span></span>
+        <span class="orbit orbit-2"><span class="star s3"></span></span>
+        <div class="hero-photo-inner">
+          <span class="sweep"></span>
+          <img class="hero-photo" src="assets/foto-vinicius.jpg" alt="Foto de Vinícius Guirra" width="248" height="248">
+        </div>
+      </div>
       <span class="pill">Disponível para oportunidades</span>
       <h3>Dados com contexto de negócio</h3>
       <p>Economista, com experiência em conciliação financeira, BI e automação com IA generativa.</p>

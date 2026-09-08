@@ -263,14 +263,105 @@ h1 .accent { color: var(--accent); }
   backdrop-filter: blur(16px);
   box-shadow: var(--shadow-card);
 }
+/* Retrato animado — "luar": arco de luz girando, halo, órbitas e estrelas */
+.hero-photo-stage {
+  --size: 248px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  margin: 6px auto 26px;
+  display: grid;
+  place-items: center;
+  animation: pf-float 7s ease-in-out infinite;
+}
+.hero-photo-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transform: perspective(700px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .25s ease-out;
+}
+.hero-photo-stage .halo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 170%;
+  height: 170%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%,
+      rgba(76, 201, 240, 0.30) 0%,
+      rgba(76, 201, 240, 0.12) 42%,
+      transparent 70%);
+  filter: blur(4px);
+  animation: pf-halo 6s ease-in-out infinite;
+  pointer-events: none;
+}
+.hero-photo-stage .sweep {
+  position: absolute;
+  inset: -15px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+      transparent 0deg,
+      rgba(76, 201, 240, 0) 190deg,
+      rgba(76, 201, 240, 0.85) 292deg,
+      rgba(199, 212, 232, 0.95) 334deg,
+      rgba(242, 184, 128, 0.55) 352deg,
+      transparent 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
+  filter: drop-shadow(0 0 7px rgba(76, 201, 240, 0.55));
+  animation: pf-spin 7s linear infinite;
+  pointer-events: none;
+}
+.hero-photo-stage .orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px dashed rgba(199, 212, 232, 0.16);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.hero-photo-stage .orbit-1 { width: 118%; height: 118%; animation: pf-spin 24s linear infinite; }
+.hero-photo-stage .orbit-2 {
+  width: 144%; height: 144%;
+  animation: pf-spin 40s linear infinite reverse;
+  border-color: rgba(199, 212, 232, 0.10);
+}
+.hero-photo-stage .star {
+  position: absolute;
+  border-radius: 50%;
+  box-shadow: 0 0 8px currentColor, 0 0 3px #fff;
+}
+.hero-photo-stage .s1 { width: 7px; height: 7px; color: var(--accent);        background: var(--accent);        top: -4px;   left: 50%; margin-left: -3.5px; }
+.hero-photo-stage .s2 { width: 4px; height: 4px; color: var(--accent-silver); background: var(--accent-silver); bottom: -2px; left: 34%; }
+.hero-photo-stage .s3 { width: 5px; height: 5px; color: var(--accent-warm);   background: var(--accent-warm);   top: 50%;   left: -3px; margin-top: -2.5px; }
 .hero-photo {
-  width: 128px;
-  height: 128px;
+  width: var(--size, 248px);
+  height: var(--size, 248px);
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid rgba(76, 201, 240, 0.45);
-  box-shadow: 0 0 0 7px rgba(76, 201, 240, 0.08), 0 8px 24px rgba(3, 6, 16, 0.5);
-  margin-bottom: 20px;
+  border: 2px solid rgba(76, 201, 240, 0.42);
+  /* borda de luz de um lado só = leve efeito de lua crescente */
+  box-shadow:
+    inset 26px 2px 40px -20px rgba(199, 212, 232, 0.55),
+    inset -18px -6px 34px -22px rgba(3, 6, 16, 0.7),
+    0 0 0 6px rgba(76, 201, 240, 0.06),
+    0 16px 44px rgba(3, 6, 16, 0.55);
+}
+.hero-photo-stage:hover .sweep   { animation-duration: 2.6s; }
+.hero-photo-stage:hover .halo    { animation-duration: 3s; }
+.hero-photo-stage:hover .orbit-1 { animation-duration: 14s; }
+.hero-photo-stage:hover .orbit-2 { animation-duration: 22s; }
+
+@keyframes pf-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes pf-spin  { to { transform: rotate(360deg); } }
+@keyframes pf-halo  {
+  0%, 100% { opacity: .5;  filter: blur(4px); }
+  50%      { opacity: .85; filter: blur(7px); }
 }
 .pill {
   display: inline-flex;
@@ -651,8 +742,19 @@ footer p { color: var(--text-3); font-size: 0.84rem; }
   .wrap { padding: 0 20px; }
   .cv-box { flex-direction: column; align-items: flex-start; }
   section { padding: 64px 0; }
+  .hero-photo-stage { --size: 200px; }
 }
 
 /* ---------- Reveal-on-scroll ---------- */
 .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ---------- Respeita quem pediu menos movimento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo-stage,
+  .hero-photo-stage .sweep,
+  .hero-photo-stage .orbit,
+  .hero-photo-stage .halo { animation: none !important; }
+  .hero-photo-inner { transform: none !important; }
+  .reveal { transition: none; }
+}
