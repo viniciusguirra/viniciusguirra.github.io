@@ -34,143 +34,325 @@ ICON_EMAIL = (
     '</svg>'
 )
 
+_NOTE = "Sistema de cliente, em uso. O repositório é privado."
+_NOTE_PROD = "Sistema de cliente, em uso. O repositório é privado."
+_CLIENT = ("Cliente: consultoria de gestão pública que atende dezenas de municípios. "
+           "Nome, regras de negócio e dados do cliente não aparecem nesta página.")
+
+NEW_PROJECTS = [
+    {
+        "slug": "assistente-municipal",
+        "cat": "IA aplicada · Claude",
+        "title": "Assistente de consulta municipal",
+        "summary": "A equipe pergunta sobre um município e o Claude responde lendo só os documentos dele, e mostra de onde tirou a informação. A resposta ao prefeito, que levava horas ou dias, agora sai em minutos.",
+        "badge": "Em uso",
+        "repo": None, "demo": None,
+        "stack": ["Claude (Team, Projects, Skills)", "API da Anthropic", "React", "TypeScript",
+                  "Supabase", "Google Drive e Sheets"],
+        "problema": (
+            "A consultoria acompanha dezenas de municípios. Quando um prefeito pedia um número, o consultor tinha que "
+            "abrir a planilha certa, achar a aba e conferir a linha. Muitas vezes ele estava em campo, no celular e com "
+            "internet ruim, e a resposta demorava horas ou dias. Uma IA respondendo de memória também não servia, porque "
+            "um número errado dito a um prefeito pode custar a relação comercial."
+        ),
+        "fluxo": [],
+        "solucao": [],
+        "resultados": [
+            "A resposta ao prefeito passou de horas ou dias para minutos",
+            "Nos dois primeiros meses, a direção e a equipe fizeram 135 perguntas",
+            "134 de 165 respostas trouxeram a fonte",
+        ],
+        "stats": [
+            {"num": "50", "lbl": "municípios na base"},
+            {"num": "135", "lbl": "perguntas da equipe em dois meses"},
+            {"num": "81%", "lbl": "das respostas com a fonte citada"},
+        ],
+        "aprendizado": (
+            "O prefeito não recebe resposta direto da IA. Ela prepara, e alguém da equipe confere antes de enviar."
+        ),
+        "dados_ficticios": False,
+        "mostrar_solucao": False,
+        "note_lgpd": _CLIENT,
+        "no_repo_reason": _NOTE_PROD,
+    },
+    {
+        "slug": "sistema-contratos-whatsapp",
+        "cat": "Sistemas · Supabase",
+        "title": "Sistema de contratos e WhatsApp oficial",
+        "summary": "Troquei uma planilha de 47 abas por um sistema de contratos e coloquei no ar o WhatsApp oficial da empresa.",
+        "badge": "Em uso",
+        "repo": None, "demo": None,
+        "stack": ["React", "TypeScript", "Supabase", "API do WhatsApp (Meta)"],
+        "problema": (
+            "O controle de contratos ficava numa planilha de 47 abas, editada à mão. Como a situação de cada contrato era "
+            "digitada, um contrato vencido podia continuar aparecendo como vigente. Notas, pagamentos e renovações "
+            "dependiam de alguém lembrar, e as mensagens para as prefeituras saíam de WhatsApp pessoal."
+        ),
+        "fluxo": [],
+        "solucao": [],
+        "resultados": [
+            "O sistema novo apontou os mesmos 103 alertas que a planilha antiga",
+            "As notas fiscais entram sozinhas, duas vezes por dia. Já são 410 notas conferidas com as parcelas",
+            "Ficou mais fácil ver onde os contratos paravam, e levei isso para o cliente",
+        ],
+        "stats": [
+            {"num": "47", "lbl": "abas de planilha substituídas"},
+            {"num": "103", "lbl": "alertas iguais aos da planilha"},
+            {"num": "410", "lbl": "notas fiscais conferidas"},
+        ],
+        "aprendizado": (
+            "Antes de melhorar qualquer coisa, conferi se o sistema novo dava o mesmo resultado que o antigo. "
+            "Depois disso fiquei seguro para mudar o resto."
+        ),
+        "dados_ficticios": False,
+        "mostrar_solucao": False,
+        "note_lgpd": _CLIENT,
+        "no_repo_reason": _NOTE_PROD,
+    },
+    {
+        "slug": "gerador-receitas-simulador",
+        "cat": "Dados · Python · Educação pública",
+        "title": "Gerador de receitas da educação e simulador de treino",
+        "summary": "Um programa em Python calcula a receita da educação de cada município pelas normas oficiais. Junto dele, um simulador web treina as secretarias no preenchimento do Censo Escolar.",
+        "badge": "Em uso",
+        "repo": None, "demo": None,
+        "stack": ["Python", "pandas", "Excel", "Supabase", "HTML/CSS/JS"],
+        "problema": (
+            "Prefeitos e secretários querem saber quanto o município vai receber para a educação, de onde vem cada parte e "
+            "o que muda no ano seguinte. A conta era feita à mão, com normas que mudam no meio do ano. Outro problema era o "
+            "Censo Escolar. Preenchimento errado faz o município perder dinheiro, e as escolas não tinham onde treinar."
+        ),
+        "fluxo": [],
+        "solucao": [],
+        "resultados": [
+            "Receita de cada município com a composição e a projeção do ano seguinte. Quando a norma muda, refaço em minutos",
+            "Simulador no ar, com acesso separado para cada município atendido",
+        ],
+        "stats": [],
+        "aprendizado": (
+            "Como a norma muda no meio do ano, preciso saber de qual versão saiu cada número."
+        ),
+        "dados_ficticios": False,
+        "mostrar_solucao": False,
+        "note_lgpd": _CLIENT + " O método de cálculo também fica de fora.",
+        "no_repo_reason": _NOTE_PROD,
+    },
+    {
+        "slug": "monitor-de-normas",
+        "cat": "Automação · IA · Apps Script",
+        "title": "Monitor de normas",
+        "summary": "Acompanha todo dia as fontes oficiais que mexem na receita da educação dos municípios, separa o que é norma nova e entrega um resumo com o trecho original.",
+        "badge": "Em uso",
+        "repo": None, "demo": None,
+        "stack": ["Google Apps Script", "Google Sheets", "Claude"],
+        "problema": (
+            "Portarias e notas técnicas federais e estaduais mudam o que cada município vai receber para a educação, às vezes "
+            "no meio do ano. A equipe ficava sabendo tarde, por acaso ou porque alguém do município perguntou. Ninguém consegue "
+            "ler o Diário Oficial inteiro todo dia, e mandar uma IA ler tudo sai caro e dá erro."
+        ),
+        "fluxo": [],
+        "solucao": [],
+        "resultados": [
+            "Em uso desde 01/10/2026, sem custo de servidor",
+            "No teste, achou 9 de 9 normas que a equipe já conhecia",
+            "Todo resumo traz o trecho original para conferir",
+        ],
+        "stats": [{"num": "9 de 9", "lbl": "normas conhecidas encontradas"}, {"num": "2x", "lbl": "consultas por dia"}],
+        "aprendizado": (
+            "Nem toda etapa precisa de IA. E resumo de norma eu só aceito se der para conferir no texto original."
+        ),
+        "dados_ficticios": False,
+        "mostrar_solucao": False,
+        "note_lgpd": _CLIENT,
+        "no_repo_reason": _NOTE,
+    },
+    {
+        "slug": "gerador-censo",
+        "cat": "Dados · Python · Excel",
+        "title": "Gerador do Censo Escolar por município",
+        "summary": "Pega os relatórios do Censo Escolar de cada escola e monta as planilhas de cálculo do município. Os números passam por uma conferência separada antes da entrega.",
+        "badge": "Em uso",
+        "repo": None, "demo": None,
+        "stack": ["Python", "pandas", "Excel"],
+        "problema": (
+            "As planilhas de matrículas que embasam a receita eram montadas à mão, escola por escola, para cada município. "
+            "Os arquivos exportados vinham com defeito, como campo em branco e arquivo na pasta errada. "
+            "O modelo da planilha também tinha fórmulas contando a menos."
+        ),
+        "fluxo": [],
+        "solucao": [],
+        "resultados": [
+            "Planilhas de 47 municípios geradas",
+            "Nenhuma diferença nos municípios que passaram pela conferência",
+            "Corrigi as fórmulas do modelo antes de automatizar",
+            "Funciona como um programa comum do Windows, sem precisar saber programar",
+        ],
+        "stats": [{"num": "47", "lbl": "municípios gerados"}, {"num": "0", "lbl": "diferenças na conferência"}],
+        "aprendizado": (
+            "Se eu tivesse automatizado a planilha como ela veio, teria espalhado o erro das fórmulas para todos os municípios."
+        ),
+        "dados_ficticios": False,
+        "mostrar_solucao": False,
+        "note_lgpd": _CLIENT,
+        "no_repo_reason": _NOTE,
+    },
+    {
+        "slug": "busca-ativa-evasao",
+        "cat": "Dados · Educação · LGPD",
+        "title": "Busca ativa de evasão escolar",
+        "summary": "Cruzei três bases para achar os alunos que não se matricularam no ano seguinte e separar quem mudou de escola, quem concluiu e quem precisa ser procurado.",
+        "badge": "Entregue",
+        "repo": None, "demo": None,
+        "stack": ["Python", "pandas", "Excel"],
+        "problema": (
+            "A rede municipal precisava saber quais alunos sumiram de um ano para o outro, porque a lei obriga a procurar "
+            "e comunicar o Conselho Tutelar. As informações estavam em três bases, com nomes escritos de formas diferentes "
+            "e códigos que não batiam."
+        ),
+        "fluxo": [],
+        "solucao": [],
+        "resultados": [
+            "Mais de 15 mil alunos conferidos e separados por situação",
+            "Lista de busca entregue à rede, aluno por aluno",
+            "Os totais batem com o sistema oficial em todas as escolas",
+            "O painel compartilhado não mostra dados pessoais",
+        ],
+        "stats": [{"num": "+15 mil", "lbl": "alunos conferidos"}, {"num": "5", "lbl": "situações por aluno"}],
+        "aprendizado": (
+            "A primeira lista assustava. Depois de tirar quem só tinha mudado de escola, "
+            "ela ficou de um tamanho que a rede consegue procurar."
+        ),
+        "dados_ficticios": False,
+        "mostrar_solucao": False,
+        "note_lgpd": _CLIENT + " Nenhum dado de aluno ou do município aparece aqui.",
+        "no_repo_reason": _NOTE,
+    },
+]
+
 # ---------------------------------------------------------------------------
 # DADOS — cada projeto foi verificado no repositório público antes de entrar aqui
 # ---------------------------------------------------------------------------
-PROJECTS = [
+PROJECTS = NEW_PROJECTS + [
     {
         "slug": "guirra-solution",
         "cat": "Fintech · Conciliação Financeira",
-        "title": "Guirra Solution — Plataforma de Conciliação Financeira",
-        "summary": "Pipeline Python que concilia 4 bases de meios de pagamento em 11 módulos, com dashboard interativo e relatório executivo.",
+        "title": "Guirra Solution, plataforma de conciliação financeira",
+        "summary": "Projeto em Python que concilia 4 bases de meios de pagamento e gera um dashboard e um relatório.",
         "badge": "Dados fictícios",
         "repo": "guirra-solution",
         "demo": None,
         "stack": ["Python", "Pandas", "openpyxl", "Chart.js", "ETL", "Conciliação Financeira"],
         "problema": (
-            "Simular, do zero, a operação de conciliação de uma adquirente de meios de pagamento: "
-            "cruzar transações entre o sistema interno (ERP) e o extrato da adquirente, calcular MDR "
-            "contratado vs. cobrado, monitorar chargebacks e aging de disputas, e calcular recebíveis "
-            "líquidos. Tudo isso em 4 bases com formatos e granularidades diferentes."
+            "Eu quis simular a conciliação de uma empresa de meios de pagamento: comparar as vendas do sistema interno com o extrato, a taxa contratada com a cobrada, acompanhar as contestações e calcular o valor a receber."
         ),
         "solucao": [
-            "11 módulos de conciliação (M01–M11), cada um com chave primária e secundária de cruzamento e tolerância de divergência definida",
-            "Dicionário de MDR, tarifas e códigos de chargeback centralizado (M00)",
-            "Pipeline orquestrador em Python/Pandas que gera Excel com 20 abas formatadas",
-            "Dashboard interativo em HTML/CSS/JS puro (Chart.js), 8 abas temáticas, sem necessidade de servidor",
-            "Relatório executivo com achados priorizados (crítico/alto/médio) e ação recomendada por item",
+            "11 módulos de conciliação em Python",
+            "Uma planilha Excel com 20 abas",
+            "Dashboard interativo com 8 abas",
+            "Relatório com os problemas por prioridade e uma ação recomendada para cada um",
         ],
         "resultados": [
-            "83.853 registros processados em 4 bases simultâneas",
-            "R$ 1.494.481,18 em TPV conciliado",
-            "Taxa de conciliação de 91,6% no módulo principal (M01)",
-            "R$ 500.764,72 em recebíveis líquidos calculados automaticamente",
-            "2.971 chargebacks com prazo vencido identificados como ponto crítico de atenção",
+            "83.853 registros processados nas 4 bases",
+            "R$ 1.494.481,18 em vendas analisadas",
+            "Taxa de conciliação de 91,6% no módulo principal",
+            "R$ 500.764,72 em valores a receber calculados",
+            "2.971 contestações com prazo vencido, marcadas como ponto crítico",
         ],
         "stats": [
             {"num": "83.853", "lbl": "registros processados"},
-            {"num": "R$ 1,49M", "lbl": "TPV conciliado"},
-            {"num": "91,6%", "lbl": "taxa de conciliação (M01)"},
+            {"num": "R$ 1,49M", "lbl": "em vendas analisadas"},
+            {"num": "91,6%", "lbl": "taxa de conciliação"},
             {"num": "11", "lbl": "módulos de conciliação"},
         ],
         "aprendizado": (
-            "A chave de conciliação teve que ser por par de bases, não uma chave única global. Foi isso "
-            "que resolveu divergências de granularidade que uma junção simples não pegaria."
+            "Cada par de bases precisou de uma regra própria de comparação. Com uma regra só para todas, alguma divergência passaria."
         ),
         "dados_ficticios": True,
     },
     {
         "slug": "agente-indicadores-municipais",
         "cat": "Automação · IA · n8n",
-        "title": "Agente de Indicadores Municipais — Automação com n8n e LLM",
-        "summary": "Pipeline de automação com IA para consultores de indicadores educacionais municipais: planilha bagunçada vira apresentação executiva em minutos.",
+        "title": "Agente de indicadores municipais",
+        "summary": "Automação para consultores de indicadores educacionais. Eles sobem a planilha como ela veio da secretaria e recebem uma apresentação executiva em minutos.",
         "badge": None,
         "repo": None,
         "demo": None,
-        "stack": ["n8n", "Docker", "MCP", "Groq (Llama 3.3)", "Google Drive/Sheets/Slides API", "Automação de ETL"],
+        "stack": ["n8n", "Docker", "Groq (Llama 3.3)", "Google Drive, Sheets e Slides"],
         "problema": (
-            "Consultores de indicadores municipais rodam entre prefeituras o dia inteiro, muitas vezes sem "
-            "internet estável, e precisam entregar diagnósticos confiáveis para embasar pedido de recursos. "
-            "O gargalo não é falta de dado, é o tempo para transformar planilha bagunçada em apresentação "
-            "que um gestor entende de bate-olho."
+            "Consultores de indicadores municipais passam o dia entre prefeituras, muitas vezes sem internet estável, e "
+            "precisam entregar diagnósticos confiáveis para embasar pedido de recursos. Os dados eles já têm. O que demora é "
+            "transformar uma planilha bagunçada numa apresentação que o gestor entenda rápido."
         ),
         "solucao": [
-            "Consultor sobe o arquivo (CSV, XLSX ou JSON, em qualquer formato que a secretaria enviar) no Google Drive",
-            "4 workflows no n8n self-hosted (Docker), integrado a LLM via MCP: ingestão/normalização, geração de indicadores por componente curricular (Leitura, Matemática, Escrita, Fluência), relatório narrativo via Groq (Llama 3.3), e apresentação executiva via Google Slides API com template de 60 placeholders",
-            "Cada etapa tem validação determinística: a IA não inventa número, só narra o que já foi calculado",
+            "O consultor envia a planilha pelo Google Drive",
+            "A automação calcula os indicadores e monta o relatório e a apresentação",
+            "A IA só escreve o texto, com os números já calculados",
         ],
         "resultados": [
-            "Migração de n8n Cloud para Docker após crashes de memória em lotes grandes",
-            "Resolução de bugs de fragmentação de credenciais e rate limit do Groq",
-            "Troca de arquitetura de AI Agent para Basic LLM Chain para contornar limitação de rate limit: decisão de engenharia, não só configuração",
+            "A apresentação fica pronta em minutos",
+            "Aceita a planilha no formato que a secretaria enviar",
         ],
         "stats": [],
         "aprendizado": (
-            "Separar 'cálculo determinístico' de 'narrativa gerada por IA' em etapas distintas do workflow "
-            "é o que garante que o relatório final nunca tenha um número inventado pela IA."
+            "Deixei o cálculo separado do texto da IA, para ela não colocar um número inventado no relatório."
         ),
         "dados_ficticios": False,
-        "no_repo_reason": "Projeto de consultoria — o workflow roda em infraestrutura própria e não tem repositório de código público (é configuração de n8n, não um app tradicional).",
+        "no_repo_reason": "Projeto de consultoria, sem repositório público.",
     },
     {
         "slug": "churn-crm-delivery",
         "cat": "Data Science · Churn",
-        "title": "Análise de Churn — CRM de App de Delivery",
-        "summary": "Pipeline de SQL a modelo preditivo de Churn, com dashboard interativo em Streamlit para apresentação dos resultados.",
+        "title": "Análise de churn no CRM de um app de delivery",
+        "summary": "Análise e modelo para prever quais clientes param de usar o app, com os resultados num dashboard.",
         "badge": None,
         "repo": "churn_crm_analise",
         "demo": None,
         "stack": ["Python", "SQL", "Scikit-learn", "Plotly", "Streamlit", "Sweetviz"],
         "problema": (
-            "Entender por que clientes deixam de usar um app de delivery, a partir de dados transacionais "
-            "e de cadastro, e construir um modelo capaz de estimar a probabilidade de Churn."
+            "Por que os clientes param de usar um app de delivery? Usei dados de compras e de cadastro para "
+            "investigar isso e montar um modelo que estima a chance de cada cliente sair."
         ),
         "solucao": [
-            "Conexão via DBeaver, join de fato_churn e dim_clientes, limpeza e criação de variáveis (ex: dias_sem_transacionar)",
-            "Análise exploratória com Plotly Express e visualização prévia com Sweetviz",
-            "Análise de Information Value no Excel para medir influência de cada variável no Churn",
-            "Modelo de Regressão Logística com Scikit-learn, avaliado por acurácia, matriz de confusão e relatório de classificação",
-            "Dashboard interativo em Streamlit para apresentar os resultados de forma navegável",
+            "Consulta e limpeza dos dados em SQL e Python",
+            "Análise exploratória com gráficos",
+            "Modelo de regressão logística para prever a saída de clientes",
+            "Dashboard em Streamlit para navegar pelos resultados",
         ],
         "resultados": [
-            "Pipeline completo, do SQL bruto ao dashboard, documentado e reprodutível",
-            "Identificação de dias_sem_transacionar como variável de maior poder preditivo",
+            "Projeto completo e documentado, da consulta ao dashboard",
+            "O tempo sem comprar foi o que mais ajudou a prever a saída",
         ],
         "stats": [],
         "aprendizado": (
-            "Information Value calculado antes de qualquer modelagem evita gastar tempo treinando modelo "
-            "em cima de variável que não carrega sinal nenhum sobre o problema."
+            "Medir o peso de cada variável antes de treinar o modelo me poupou de usar dado que não dizia nada sobre o problema."
         ),
         "dados_ficticios": False,
     },
     {
         "slug": "kmeans-fintech",
         "cat": "Machine Learning · Fintech",
-        "title": "Clusterização K-Means em Fintech",
-        "summary": "Segmentação de clientes de uma fintech por renda e idade, ligando cada cluster à taxa de pagamento de dívidas.",
+        "title": "Perfis de clientes de uma fintech",
+        "summary": "Agrupei os clientes de uma fintech por renda e idade e comparei a taxa de pagamento de dívidas de cada grupo.",
         "badge": "Dados anonimizados",
         "repo": "k-means_Fintech",
         "demo": None,
         "stack": ["Python", "K-Means", "Scikit-learn", "Análise Exploratória"],
         "problema": (
-            "Identificar perfis distintos de clientes de uma fintech (renda presumida e idade) e entender "
-            "como cada perfil se relaciona com a taxa de pagamento de dívidas, para orientar decisões "
-            "estratégicas de cobrança e retenção."
+            "A ideia era encontrar perfis de clientes de uma fintech pela renda presumida e pela idade, e ver como cada "
+            "perfil paga suas dívidas. Isso serve para orientar as decisões de cobrança e retenção."
         ),
         "solucao": [
-            "Tratamento de nulos/duplicados e padronização das variáveis numéricas",
-            "Análise exploratória com gráficos de dispersão para identificar padrões iniciais",
-            "Método do Cotovelo (Elbow Method) para definir o número ideal de clusters (K=3)",
-            "Caracterização de cada cluster por renda, idade e taxa de pagamento",
+            "Limpeza e padronização dos dados",
+            "Agrupamento dos clientes em 3 perfis com K-Means",
+            "Descrição de cada perfil por renda, idade e taxa de pagamento",
         ],
         "resultados": [
-            "3 perfis de cliente claramente diferenciados por renda e idade",
-            "Recomendações estratégicas específicas por cluster para melhorar taxa de pagamento",
+            "3 perfis de cliente bem separados por renda e idade",
+            "Recomendações para cada perfil, com foco em melhorar a taxa de pagamento",
         ],
         "stats": [],
         "aprendizado": (
-            "O Método do Cotovelo evitou dois erros comuns: cluster demais, que perde interpretação, ou "
-            "cluster de menos, que esconde perfis diferentes dentro do mesmo grupo."
+            "Escolher o número de grupos foi a parte delicada. Com grupos demais fica difícil interpretar, e com poucos os perfis diferentes se misturam."
         ),
         "dados_ficticios": False,
         "note_lgpd": "Dados anonimizados, inclusive o nome da empresa, seguindo diretrizes de LGPD.",
@@ -178,28 +360,27 @@ PROJECTS = [
     {
         "slug": "perfil-clientes",
         "cat": "Analytics · Investimentos",
-        "title": "Estudo do Perfil dos Clientes",
-        "summary": "Um banco selecionou clientes para uma campanha de venda de investimento. Analisei quem eram esses clientes antes de qualquer modelo.",
+        "title": "Estudo do perfil dos clientes",
+        "summary": "Um banco selecionou clientes para uma campanha de venda de investimento. Analisei quem eram essas pessoas.",
         "badge": None,
         "repo": "Estudo-do-Perfil-dos-Clientes",
         "demo": None,
-        "stack": ["Excel", "EDA", "Estatística descritiva/frequentista"],
+        "stack": ["Excel", "Estatística descritiva"],
         "problema": (
-            "Um banco montou uma campanha para vender um produto de investimento e selecionou um grupo de "
-            "clientes para abordar. Antes de qualquer coisa, precisava entender quem era esse grupo: "
-            "idade, profissão, estado civil, formação, situação de crédito e uso de hipoteca ou empréstimo."
+            "O banco ia oferecer um produto de investimento a um grupo de clientes já escolhido e precisava conhecer esse "
+            "grupo antes. Olhei idade, profissão, estado civil, formação, situação de crédito e uso de hipoteca ou empréstimo."
         ),
         "solucao": [
-            "Análise exploratória sobre idade, profissão, estado civil e formação dos clientes selecionados",
+            "Análise exploratória de idade, profissão, estado civil e formação dos clientes selecionados",
             "Cruzamento com situação de crédito (hipoteca, empréstimo, inadimplência) e saldo em conta corrente",
-            "Levantamento de quantas ligações foram necessárias até obter resposta de cada cliente",
+            "Contagem de quantas ligações foram necessárias até cada cliente responder",
         ],
         "resultados": [
             "76% dos clientes trabalham como administrador, operário, técnico ou em serviços gerais",
             "56% são casados, e 62% têm até o ensino médio",
             "84% têm até R$ 3.000 disponíveis em conta corrente, e só 2% têm mais de R$ 10.000",
             "99% dos clientes selecionados não são devedores",
-            "82% precisaram de só 1 a 3 ligações até dar uma resposta sobre a compra do título",
+            "82% responderam sobre a compra do título em 1 a 3 ligações",
         ],
         "stats": [
             {"num": "76%", "lbl": "em cargos administrativos/operacionais"},
@@ -208,43 +389,42 @@ PROJECTS = [
             {"num": "99%", "lbl": "não são devedores"},
         ],
         "aprendizado": (
-            "O achado mais útil não veio de nenhum modelo: veio de perceber que a maioria dos clientes "
-            "selecionados pra campanha tinha pouco saldo disponível pra investir. Antes de otimizar a "
-            "abordagem de venda, valia perguntar como esse grupo foi escolhido em primeiro lugar."
+            "A maioria dos selecionados tinha pouco saldo para investir. Antes de mexer na abordagem de venda, "
+            "eu perguntaria ao banco como esse grupo foi escolhido."
         ),
         "dados_ficticios": False,
     },
     {
         "slug": "qualidade-central-atendimento",
         "cat": "People Analytics · Machine Learning",
-        "title": "Qualidade na Central de Atendimento",
-        "summary": "Modelo preditivo (CatBoost) para identificar os fatores mais associados ao bom desempenho de agentes de Contact Center.",
+        "title": "Qualidade na central de atendimento",
+        "summary": "Modelo em CatBoost para descobrir o que os agentes de contact center com bom desempenho têm em comum.",
         "badge": None,
         "repo": "Qualidade-na-Central-de-Atendimento",
         "demo": None,
         "stack": ["Python", "CatBoost", "Scikit-learn", "Shap", "Statsmodels"],
         "problema": (
-            "Uma empresa de Contact Center queria entender quais características dos agentes contratados "
-            "(coletadas via Survey Monkey no processo seletivo) estão mais associadas a bom desempenho "
-            "seis meses depois, para melhorar recrutamento e treinamento."
+            "Uma empresa de contact center aplicava um questionário no Survey Monkey durante o processo seletivo. Ela queria "
+            "saber quais respostas estavam mais associadas a bom desempenho seis meses depois, para melhorar o "
+            "recrutamento e o treinamento."
         ),
         "solucao": [
-            "ETL dos dados de survey de contratação",
-            "Modelagem preditiva com CatBoost, avaliada por Accuracy, ROC AUC, Precision, Recall e F1",
-            "Interpretação de importância de variáveis com Shap",
+            "Tratamento dos dados do questionário de contratação",
+            "Modelo em CatBoost para prever o desempenho",
+            "Análise do que mais pesou em cada previsão, com Shap",
         ],
         "resultados": [
             "ROC AUC de 72,78% e F1 Score de 73,26%",
-            "Disponibilidade para trabalho remoto e experiência prévia com vendas entre as variáveis mais associadas a bom desempenho",
-            "Recomendações concretas de ajuste no processo de recrutamento e treinamento",
+            "Disponibilidade para trabalho remoto e experiência prévia com vendas ficaram entre as variáveis mais associadas a bom desempenho",
+            "Recomendações de ajuste no recrutamento e no treinamento",
         ],
         "stats": [
             {"num": "72,78%", "lbl": "ROC AUC"},
             {"num": "73,26%", "lbl": "F1 Score"},
         ],
         "aprendizado": (
-            "Shap foi o que tornou o modelo defensável pro time de RH. Não bastava prever, precisava "
-            "explicar por que cada variável pesava na decisão de contratação."
+            "O RH ia querer saber por que cada variável pesava na contratação, e só a previsão não respondia isso. "
+            "Com o Shap eu consegui explicar."
         ),
         "dados_ficticios": False,
         "note_lgpd": "Realizado em parceria com a Escola de Dados Preditiva.ai.",
@@ -257,62 +437,62 @@ DASHBOARDS = [
     {
         "img": "dashboard-ecommerce.jpg",
         "title": "Dashboard E-commerce",
-        "desc": "Dashboard de e-commerce a partir da base pública da Olist: dataframes integrados, métricas e medidas em DAX, tratamento em Python e Power Query.",
+        "desc": "Desenvolvido com a base pública da Olist. Juntei as bases, tratei os dados em Python e Power Query e criei as medidas em DAX.",
     },
     {
         "img": "analise-campanha.jpg",
         "title": "Análise de Campanha",
-        "desc": "Dashboard no Looker Studio pra acompanhar campanhas de marketing ao longo do tempo, com filtros dinâmicos por campanha e período.",
+        "desc": "Painel no Looker Studio para acompanhar campanhas de marketing ao longo do tempo, com filtro por campanha e período.",
     },
     {
         "img": "eleicoes-2020.jpg",
-        "title": "Eleições 2020 — Piemonte Norte da Bahia",
-        "desc": "Resultados das eleições de 2020 em 9 cidades da região, com votos de prefeito e vereador, zona urbana/rural e por local de votação.",
+        "title": "Eleições 2020 no Piemonte Norte da Bahia",
+        "desc": "Votos para prefeito e vereador em 9 cidades da região, por zona urbana ou rural e por local de votação.",
     },
     {
         "img": "people-analytics.jpg",
         "title": "People Analytics",
-        "desc": "Painel dinâmico com indicadores de força de trabalho: headcount, contratações, demissões, turnover e salário médio.",
+        "desc": "Número de funcionários, contratações, demissões, turnover e salário médio num painel só.",
     },
     {"img": "dashboard-vendas.jpg", "title": "Dashboard de Vendas"},
     {
         "img": "financas-saude.jpg",
         "title": "Finanças e Saúde",
-        "desc": "Gestão financeira e operacional de atendimentos de fonoaudiologia, com dados anonimizados para preservar a privacidade dos pacientes.",
+        "desc": "Gestão financeira e operacional de atendimentos de fonoaudiologia. Os dados foram anonimizados para proteger os pacientes.",
     },
     {"img": "dashboard-logistica-1.jpg", "title": "Dashboard de Logística"},
     {"img": "dashboard-logistica-2.jpg", "title": "Dashboard de Logística"},
     {
         "img": "turnover.jpg",
         "title": "Turnover",
-        "desc": "Análise exploratória de dados de RH com foco em entender e reduzir o turnover de funcionários em uma empresa de tecnologia.",
+        "desc": "Análise exploratória de dados de RH para entender e reduzir a saída de funcionários numa empresa de tecnologia.",
     },
 ]
 
 EXPERIENCE = [
     {
-        "date": "Fev/2026 — Atual",
-        "role": "Consultor de Dados e Automação (Independente)",
+        "date": "Fev/2026 – Atual",
+        "role": "Consultor de Dados e IA Aplicada (Independente)",
         "co": "Data Verso",
-        "desc": "Agentes de IA por voz e texto, automação com n8n integrado a LLMs via MCP, e Claude Skills autorais.",
+        "desc": "Atendo uma consultoria de gestão pública. Desenvolvi um assistente com IA que cobre 50 municípios, o sistema de contratos, a integração com o WhatsApp oficial e o cálculo das receitas da educação.",
     },
     {
-        "date": "Set/2024 — Fev/2026",
+        "date": "Set/2024 – Fev/2026",
         "role": "Analista de Dados / Implementation Specialist",
         "co": "Simetrik",
-        "desc": "ETL e conciliação financeira de alta criticidade para clientes como Hotmart e Casas Bahia, com integrações JSON para SAP.",
+        "desc": "Fui o ponto focal de uma plataforma global de produtos digitais na contabilização automática do extrato bancário, com lançamentos em JSON para o SAP. Também trabalhei com conciliação de cartão, Pix e boleto para delivery e varejo.",
     },
     {
-        "date": "Set/2023 — Set/2024",
+        "date": "Set/2023 – Set/2024",
         "role": "Analista de Dados (Freelancer)",
         "co": "Data Verso",
-        "desc": "Dashboards e protótipos com Python, GCP, SQL e Power BI para clientes sem time de dados estruturado.",
+        "desc": "Desenvolvi consultas SQL em BigQuery e dashboards em Power BI para clientes que não tinham time de dados estruturado.",
     },
     {
-        "date": "Abr/2021 — Mai/2023",
+        "date": "Abr/2021 – Mai/2023",
         "role": "Senior People Analytics",
         "co": "INTERA Talent Hacking",
-        "desc": "Recuperação de contas críticas, análise de métricas de funil de recrutamento e dashboards para liderança.",
+        "desc": "Trabalhei na recuperação de contas críticas, analisei métricas de funil de recrutamento e montei dashboards para a liderança.",
     },
 ]
 
@@ -346,9 +526,11 @@ def head(title, desc, depth=0):
 {analytics()}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg">
 <link rel="stylesheet" href="{prefix}css/style.css">
 </head>
 <body>
+<canvas id="agua" aria-hidden="true"></canvas>
 """
 
 def nav(depth=0, detail=False):
@@ -365,7 +547,7 @@ def nav(depth=0, detail=False):
       <a href="#contato">Contato</a>"""
     return f"""<nav class="nav">
   <div class="wrap">
-    <a href="{home}" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <a href="{home}" class="nav-logo"><img class="nav-logo-img" src="{prefix}assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="{prefix}assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     <div class="nav-links">
       {links}
@@ -377,10 +559,12 @@ def nav(depth=0, detail=False):
 def footer(depth=0):
     return f"""<footer>
   <div class="wrap">
-    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+    <img class="footer-logo" src="{"../" if depth else ""}assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
   </div>
 </footer>
 <script src="{"../" if depth else ""}js/main.js"></script>
+<script src="{"../" if depth else ""}js/agua.js"></script>
 </body>
 </html>
 """
@@ -439,19 +623,19 @@ def build_index():
     timeline_html = "\n".join(timeline_item(e) for e in EXPERIENCE)
 
     html = head(
-        "Vinícius Guirra — Analista de Dados & Automação com IA",
-        "Portfólio de Vinícius Guirra: projetos de dados, automação e agentes de IA.",
+        "Vinícius Guirra · Dados e IA aplicada",
+        "Portfólio de Vinícius Guirra, que trabalha com dados, IA aplicada, conciliação financeira e BI.",
     )
     html += nav()
     html += f"""
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="reveal in">
-      <span class="eyebrow">Analista de Dados · Automação com IA</span>
-      <h1>Transformo dados dispersos em <span class="accent">decisões confiáveis</span>.</h1>
+      <span class="eyebrow">Dados · BI · IA aplicada</span>
+      <h1>Desenvolvo <span class="accent">sistemas de dados e IA</span>.</h1>
       <p class="hero-desc">
-        Economista, hoje analista de dados. Construo pipelines em Python e SQL, dashboards em Power BI
-        e agentes de automação com n8n e LLMs.
+        Hoje atendo uma consultoria de gestão pública. Para ela desenvolvi um assistente com IA que
+        cita a fonte, um sistema de contratos e o cálculo das receitas da educação.
       </p>
       <div class="hero-actions">
         <a href="#projetos" class="btn btn-primary">Ver projetos</a>
@@ -475,10 +659,10 @@ def build_index():
         </div>
       </div>
       <span class="pill">Disponível para oportunidades</span>
-      <h3>Dados com contexto de negócio</h3>
-      <p>Economista, com experiência em conciliação financeira, BI e automação com IA generativa.</p>
+      <h3>Dados, BI e IA aplicada</h3>
+      <p>Já trabalhei com conciliação financeira e BI. Hoje desenvolvo sistemas com IA.</p>
       <div class="tag-row">
-        {tag_list(["Python", "SQL", "Power BI", "n8n", "LLMs / IA Generativa", "ETL", "Git"])}
+        {tag_list(["Claude / API Anthropic", "React + TypeScript", "Supabase", "Python", "SQL", "Power BI", "n8n"])}
       </div>
     </div>
   </div>
@@ -488,19 +672,20 @@ def build_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Sobre mim</span>
-      <h2>Da conciliação financeira ao agente de IA.</h2>
+      <h2>Como cheguei aqui.</h2>
     </div>
     <div class="about-body reveal">
       <p>
-        Comecei em <strong>Ciências Econômicas</strong> e cheguei aos dados pela via prática: conciliação
-        bancária, indicadores de recrutamento, dashboards que times sem estrutura de dados nunca tinham
-        visto antes. Na <strong>Simetrik</strong>, atuei com ETL e conciliação financeira de alta
-        criticidade para clientes como Hotmart e Casas Bahia.
+        Sou formado em <strong>Ciências Econômicas</strong> e aprendi dados trabalhando, com conciliação
+        bancária, indicadores de recrutamento e dashboards para times que não tinham estrutura de dados.
+        Na <strong>Simetrik</strong>, trabalhei com conciliação financeira para clientes de
+        produtos digitais, delivery e varejo.
       </p>
       <p>
-        Hoje também desenvolvo <strong>agentes de automação com IA</strong>: n8n self-hosted integrado a
-        LLMs via MCP, Claude Code no dia a dia. A IA acelera a execução, mas quem valida o resultado e
-        toma a decisão de negócio sou eu.
+        Hoje meu cliente é uma <strong>consultoria de gestão pública</strong> que atende dezenas de municípios.
+        A equipe usa o assistente que desenvolvi para responder prefeitos. O Claude lê só os documentos do
+        município em questão e cita a fonte. Também desenvolvi o sistema de contratos que substituiu uma planilha de
+        47 abas, coloquei no ar o WhatsApp oficial da empresa e programei o cálculo das receitas da educação.
       </p>
     </div>
   </div>
@@ -510,8 +695,8 @@ def build_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Projetos em destaque</span>
-      <h2>Projetos pensados para mostrar problema, solução e resultado.</h2>
-      <p>Cada projeto abaixo tem uma página própria com o raciocínio completo, não só a lista de ferramentas.</p>
+      <h2>Alguns projetos que desenvolvi.</h2>
+      <p>Cada um tem uma página com o contexto e os resultados.</p>
     </div>
     <div class="grid-projects">
       {projects_html}
@@ -523,8 +708,8 @@ def build_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Dashboards</span>
-      <h2>BI aplicado a diferentes tipos de negócio.</h2>
-      <p>Painéis de e-commerce, logística, RH e saúde, construídos em projetos e estudos de caso.</p>
+      <h2>Painéis que desenvolvi.</h2>
+      <p>São de projetos e estudos de caso em e-commerce, logística, RH e saúde.</p>
       <button type="button" class="btn btn-ghost dash-toggle" id="dashToggle" aria-expanded="false" aria-controls="dashGrid">
         <span class="dash-toggle-label">Ver dashboards</span>
         <svg class="dash-toggle-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -540,7 +725,7 @@ def build_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Trajetória</span>
-      <h2>Experiência que conecta negócio, dados e automação.</h2>
+      <h2>Onde trabalhei.</h2>
     </div>
     <div class="timeline">
       {timeline_html}
@@ -553,7 +738,7 @@ def build_index():
     <div class="cv-box reveal">
       <div>
         <h3>Currículo completo</h3>
-        <p>Versão em PDF/Word com experiência detalhada, formação e stack técnico.</p>
+        <p>PDF com a experiência detalhada, a formação e as ferramentas que uso.</p>
       </div>
       <a href="assets/curriculo-vinicius-guirra.pdf" class="btn btn-primary" download>Baixar currículo &darr;</a>
     </div>
@@ -564,7 +749,7 @@ def build_index():
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Contato</span>
-      <h2>Vamos conversar.</h2>
+      <h2>Me chame no WhatsApp ou mande um e-mail.</h2>
     </div>
     <div class="contact-grid reveal">
       <a class="contact-card" href="{WHATSAPP_URL}" target="_blank" rel="noopener">
@@ -579,7 +764,7 @@ def build_index():
       </a>
       <a class="contact-card" href="{LINKEDIN_URL}" target="_blank" rel="noopener">
         <div class="label">LinkedIn</div>
-        <div class="value">in/viniciusguirraanalistadedados</div>
+        <div class="value">Ver perfil &rarr;</div>
       </a>
       <a class="contact-card" href="{GITHUB_URL}" target="_blank" rel="noopener">
         <div class="label">GitHub</div>
@@ -596,7 +781,7 @@ def build_index():
 
 def build_project_page(p):
     if p.get("dados_ficticios"):
-        disclaimer = '<div class="disclaimer">Dados fictícios, gerados só para fins de estudo. Nenhum dado real foi usado.</div>'
+        disclaimer = '<div class="disclaimer">Dados fictícios, gerados só para estudo. Nenhum dado real foi usado.</div>'
     elif p.get("note_lgpd"):
         disclaimer = f'<div class="disclaimer">{p["note_lgpd"]}</div>'
     else:
@@ -608,7 +793,7 @@ def build_project_page(p):
       <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/{GITHUB_USER}/{p['repo']}</p>"""
     else:
         actions = ""
-        side_repo = f'<p class="no-repo-note">{p.get("no_repo_reason", "Sem repositório de código público associado a este projeto.")}</p>'
+        side_repo = f'<p class="no-repo-note">{p.get("no_repo_reason", "Este projeto não tem repositório público.")}</p>'
 
     stats_html = ""
     if p["stats"]:
@@ -616,6 +801,19 @@ def build_project_page(p):
         stats_html = f'<div class="stat-grid">{boxes}</div>'
 
     solucao_html = "".join(f"<li>{s}</li>" for s in p["solucao"])
+    solucao_block = ""
+    if p.get("mostrar_solucao", True):
+        solucao_block = f"""<div class="detail-block reveal">
+        <h2>O que foi desenvolvido</h2>
+        <ul>{solucao_html}</ul>
+      </div>"""
+    flow_block = ""
+    if p.get("fluxo"):
+        steps = "".join(f'<li><span class="flow-n">{i:02d}</span>{t}</li>' for i, t in enumerate(p["fluxo"], 1))
+        flow_block = f"""<div class="detail-block reveal">
+        <h2>Como funciona</h2>
+        <ol class="flow">{steps}</ol>
+      </div>"""
     resultados_html = "".join(f"<li>{r}</li>" for r in p["resultados"]) if p["resultados"] else ""
 
     resultados_block = ""
@@ -626,7 +824,7 @@ def build_project_page(p):
         {stats_html}
       </div>"""
 
-    html = head(f"{p['title']} — Vinícius Guirra", p["summary"], depth=1)
+    html = head(f"{p['title']} · Vinícius Guirra", p["summary"], depth=1)
     html += nav(depth=1, detail=True)
     html += f"""
 <section class="detail-hero">
@@ -646,18 +844,16 @@ def build_project_page(p):
         <h2>O problema</h2>
         <p>{p["problema"]}</p>
       </div>
-      <div class="detail-block reveal">
-        <h2>O que foi construído</h2>
-        <ul>{solucao_html}</ul>
-      </div>
+      {flow_block}
+      {solucao_block}
       {resultados_block}
       <div class="callout reveal">
-        <div class="callout-label">Aprendizado principal</div>
+        <div class="callout-label">O que aprendi</div>
         <p>{p["aprendizado"]}</p>
       </div>
     </div>
     <aside class="detail-side reveal">
-      <h3>Stack técnica</h3>
+      <h3>Ferramentas</h3>
       <div class="tag-row">{tag_list(p["stack"])}</div>
       {side_repo}
     </aside>
@@ -670,13 +866,13 @@ def build_project_page(p):
 
 
 def build_404():
-    html = head("Página não encontrada — Vinícius Guirra", "Página não encontrada.")
+    html = head("Página não encontrada · Vinícius Guirra", "Página não encontrada.")
     html += nav()
     html += """
 <section style="padding:140px 0; text-align:center;">
   <div class="wrap reveal in">
     <h1>404</h1>
-    <p class="hero-desc" style="margin:20px auto;">Essa página não existe (ou mudou de endereço).</p>
+    <p class="hero-desc" style="margin:20px auto;">Essa página não existe ou mudou de endereço.</p>
     <a href="index.html" class="btn btn-primary">Voltar ao portfólio</a>
   </div>
 </section>

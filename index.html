@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vinícius Guirra — Analista de Dados & Automação com IA</title>
-<meta name="description" content="Portfólio de Vinícius Guirra: projetos de dados, automação e agentes de IA.">
+<title>Vinícius Guirra · Dados e IA aplicada</title>
+<meta name="description" content="Portfólio de Vinícius Guirra, que trabalha com dados, IA aplicada, conciliação financeira e BI.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DSMZDEGWZ"></script>
 <script>
@@ -16,12 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<canvas id="agua" aria-hidden="true"></canvas>
 <nav class="nav">
   <div class="wrap">
-    <a href="index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <a href="index.html" class="nav-logo"><img class="nav-logo-img" src="assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     <div class="nav-links">
       <a href="#sobre">Sobre</a>
@@ -37,11 +39,11 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="reveal in">
-      <span class="eyebrow">Analista de Dados · Automação com IA</span>
-      <h1>Transformo dados dispersos em <span class="accent">decisões confiáveis</span>.</h1>
+      <span class="eyebrow">Dados · BI · IA aplicada</span>
+      <h1>Desenvolvo <span class="accent">sistemas de dados e IA</span>.</h1>
       <p class="hero-desc">
-        Economista, hoje analista de dados. Construo pipelines em Python e SQL, dashboards em Power BI
-        e agentes de automação com n8n e LLMs.
+        Hoje atendo uma consultoria de gestão pública. Para ela desenvolvi um assistente com IA que
+        cita a fonte, um sistema de contratos e o cálculo das receitas da educação.
       </p>
       <div class="hero-actions">
         <a href="#projetos" class="btn btn-primary">Ver projetos</a>
@@ -65,10 +67,10 @@
         </div>
       </div>
       <span class="pill">Disponível para oportunidades</span>
-      <h3>Dados com contexto de negócio</h3>
-      <p>Economista, com experiência em conciliação financeira, BI e automação com IA generativa.</p>
+      <h3>Dados, BI e IA aplicada</h3>
+      <p>Já trabalhei com conciliação financeira e BI. Hoje desenvolvo sistemas com IA.</p>
       <div class="tag-row">
-        <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">n8n</span><span class="tag">LLMs / IA Generativa</span><span class="tag">ETL</span><span class="tag">Git</span>
+        <span class="tag">Claude / API Anthropic</span><span class="tag">React + TypeScript</span><span class="tag">Supabase</span><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">n8n</span>
       </div>
     </div>
   </div>
@@ -78,19 +80,20 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Sobre mim</span>
-      <h2>Da conciliação financeira ao agente de IA.</h2>
+      <h2>Como cheguei aqui.</h2>
     </div>
     <div class="about-body reveal">
       <p>
-        Comecei em <strong>Ciências Econômicas</strong> e cheguei aos dados pela via prática: conciliação
-        bancária, indicadores de recrutamento, dashboards que times sem estrutura de dados nunca tinham
-        visto antes. Na <strong>Simetrik</strong>, atuei com ETL e conciliação financeira de alta
-        criticidade para clientes como Hotmart e Casas Bahia.
+        Sou formado em <strong>Ciências Econômicas</strong> e aprendi dados trabalhando, com conciliação
+        bancária, indicadores de recrutamento e dashboards para times que não tinham estrutura de dados.
+        Na <strong>Simetrik</strong>, trabalhei com conciliação financeira para clientes de
+        produtos digitais, delivery e varejo.
       </p>
       <p>
-        Hoje também desenvolvo <strong>agentes de automação com IA</strong>: n8n self-hosted integrado a
-        LLMs via MCP, Claude Code no dia a dia. A IA acelera a execução, mas quem valida o resultado e
-        toma a decisão de negócio sou eu.
+        Hoje meu cliente é uma <strong>consultoria de gestão pública</strong> que atende dezenas de municípios.
+        A equipe usa o assistente que desenvolvi para responder prefeitos. O Claude lê só os documentos do
+        município em questão e cita a fonte. Também desenvolvi o sistema de contratos que substituiu uma planilha de
+        47 abas, coloquei no ar o WhatsApp oficial da empresa e programei o cálculo das receitas da educação.
       </p>
     </div>
   </div>
@@ -100,17 +103,101 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Projetos em destaque</span>
-      <h2>Projetos pensados para mostrar problema, solução e resultado.</h2>
-      <p>Cada projeto abaixo tem uma página própria com o raciocínio completo, não só a lista de ferramentas.</p>
+      <h2>Alguns projetos que desenvolvi.</h2>
+      <p>Cada um tem uma página com o contexto e os resultados.</p>
     </div>
     <div class="grid-projects">
       <div class="card reveal">
   <div class="card-head">
+    <div class="card-cat">IA aplicada · Claude</div>
+    <span class="card-badge">Em uso</span>
+  </div>
+  <h3>Assistente de consulta municipal</h3>
+  <p>A equipe pergunta sobre um município e o Claude responde lendo só os documentos dele, e mostra de onde tirou a informação. A resposta ao prefeito, que levava horas ou dias, agora sai em minutos.</p>
+  <div class="card-tags"><span class="tag">Claude (Team, Projects, Skills)</span><span class="tag">API da Anthropic</span><span class="tag">React</span><span class="tag">TypeScript</span></div>
+  <div class="card-actions">
+    <a class="btn btn-ghost btn-sm" href="projetos/assistente-municipal.html">Ver detalhes</a>
+    <span class="no-repo-badge">Sem repositório público</span>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-head">
+    <div class="card-cat">Sistemas · Supabase</div>
+    <span class="card-badge">Em uso</span>
+  </div>
+  <h3>Sistema de contratos e WhatsApp oficial</h3>
+  <p>Troquei uma planilha de 47 abas por um sistema de contratos e coloquei no ar o WhatsApp oficial da empresa.</p>
+  <div class="card-tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">API do WhatsApp (Meta)</span></div>
+  <div class="card-actions">
+    <a class="btn btn-ghost btn-sm" href="projetos/sistema-contratos-whatsapp.html">Ver detalhes</a>
+    <span class="no-repo-badge">Sem repositório público</span>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-head">
+    <div class="card-cat">Dados · Python · Educação pública</div>
+    <span class="card-badge">Em uso</span>
+  </div>
+  <h3>Gerador de receitas da educação e simulador de treino</h3>
+  <p>Um programa em Python calcula a receita da educação de cada município pelas normas oficiais. Junto dele, um simulador web treina as secretarias no preenchimento do Censo Escolar.</p>
+  <div class="card-tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Excel</span><span class="tag">Supabase</span></div>
+  <div class="card-actions">
+    <a class="btn btn-ghost btn-sm" href="projetos/gerador-receitas-simulador.html">Ver detalhes</a>
+    <span class="no-repo-badge">Sem repositório público</span>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-head">
+    <div class="card-cat">Automação · IA · Apps Script</div>
+    <span class="card-badge">Em uso</span>
+  </div>
+  <h3>Monitor de normas</h3>
+  <p>Acompanha todo dia as fontes oficiais que mexem na receita da educação dos municípios, separa o que é norma nova e entrega um resumo com o trecho original.</p>
+  <div class="card-tags"><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span><span class="tag">Claude</span></div>
+  <div class="card-actions">
+    <a class="btn btn-ghost btn-sm" href="projetos/monitor-de-normas.html">Ver detalhes</a>
+    <span class="no-repo-badge">Sem repositório público</span>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-head">
+    <div class="card-cat">Dados · Python · Excel</div>
+    <span class="card-badge">Em uso</span>
+  </div>
+  <h3>Gerador do Censo Escolar por município</h3>
+  <p>Pega os relatórios do Censo Escolar de cada escola e monta as planilhas de cálculo do município. Os números passam por uma conferência separada antes da entrega.</p>
+  <div class="card-tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Excel</span></div>
+  <div class="card-actions">
+    <a class="btn btn-ghost btn-sm" href="projetos/gerador-censo.html">Ver detalhes</a>
+    <span class="no-repo-badge">Sem repositório público</span>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-head">
+    <div class="card-cat">Dados · Educação · LGPD</div>
+    <span class="card-badge">Entregue</span>
+  </div>
+  <h3>Busca ativa de evasão escolar</h3>
+  <p>Cruzei três bases para achar os alunos que não se matricularam no ano seguinte e separar quem mudou de escola, quem concluiu e quem precisa ser procurado.</p>
+  <div class="card-tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Excel</span></div>
+  <div class="card-actions">
+    <a class="btn btn-ghost btn-sm" href="projetos/busca-ativa-evasao.html">Ver detalhes</a>
+    <span class="no-repo-badge">Sem repositório público</span>
+  </div>
+</div>
+
+<div class="card reveal">
+  <div class="card-head">
     <div class="card-cat">Fintech · Conciliação Financeira</div>
     <span class="card-badge">Dados fictícios</span>
   </div>
-  <h3>Guirra Solution — Plataforma de Conciliação Financeira</h3>
-  <p>Pipeline Python que concilia 4 bases de meios de pagamento em 11 módulos, com dashboard interativo e relatório executivo.</p>
+  <h3>Guirra Solution, plataforma de conciliação financeira</h3>
+  <p>Projeto em Python que concilia 4 bases de meios de pagamento e gera um dashboard e um relatório.</p>
   <div class="card-tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">openpyxl</span><span class="tag">Chart.js</span></div>
   <div class="card-actions">
     <a class="btn btn-ghost btn-sm" href="projetos/guirra-solution.html">Ver detalhes</a>
@@ -123,9 +210,9 @@
     <div class="card-cat">Automação · IA · n8n</div>
     
   </div>
-  <h3>Agente de Indicadores Municipais — Automação com n8n e LLM</h3>
-  <p>Pipeline de automação com IA para consultores de indicadores educacionais municipais: planilha bagunçada vira apresentação executiva em minutos.</p>
-  <div class="card-tags"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">MCP</span><span class="tag">Groq (Llama 3.3)</span></div>
+  <h3>Agente de indicadores municipais</h3>
+  <p>Automação para consultores de indicadores educacionais. Eles sobem a planilha como ela veio da secretaria e recebem uma apresentação executiva em minutos.</p>
+  <div class="card-tags"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">Groq (Llama 3.3)</span><span class="tag">Google Drive, Sheets e Slides</span></div>
   <div class="card-actions">
     <a class="btn btn-ghost btn-sm" href="projetos/agente-indicadores-municipais.html">Ver detalhes</a>
     <span class="no-repo-badge">Sem repositório público</span>
@@ -137,8 +224,8 @@
     <div class="card-cat">Data Science · Churn</div>
     
   </div>
-  <h3>Análise de Churn — CRM de App de Delivery</h3>
-  <p>Pipeline de SQL a modelo preditivo de Churn, com dashboard interativo em Streamlit para apresentação dos resultados.</p>
+  <h3>Análise de churn no CRM de um app de delivery</h3>
+  <p>Análise e modelo para prever quais clientes param de usar o app, com os resultados num dashboard.</p>
   <div class="card-tags"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Scikit-learn</span><span class="tag">Plotly</span></div>
   <div class="card-actions">
     <a class="btn btn-ghost btn-sm" href="projetos/churn-crm-delivery.html">Ver detalhes</a>
@@ -151,8 +238,8 @@
     <div class="card-cat">Machine Learning · Fintech</div>
     <span class="card-badge">Dados anonimizados</span>
   </div>
-  <h3>Clusterização K-Means em Fintech</h3>
-  <p>Segmentação de clientes de uma fintech por renda e idade, ligando cada cluster à taxa de pagamento de dívidas.</p>
+  <h3>Perfis de clientes de uma fintech</h3>
+  <p>Agrupei os clientes de uma fintech por renda e idade e comparei a taxa de pagamento de dívidas de cada grupo.</p>
   <div class="card-tags"><span class="tag">Python</span><span class="tag">K-Means</span><span class="tag">Scikit-learn</span><span class="tag">Análise Exploratória</span></div>
   <div class="card-actions">
     <a class="btn btn-ghost btn-sm" href="projetos/kmeans-fintech.html">Ver detalhes</a>
@@ -165,9 +252,9 @@
     <div class="card-cat">Analytics · Investimentos</div>
     
   </div>
-  <h3>Estudo do Perfil dos Clientes</h3>
-  <p>Um banco selecionou clientes para uma campanha de venda de investimento. Analisei quem eram esses clientes antes de qualquer modelo.</p>
-  <div class="card-tags"><span class="tag">Excel</span><span class="tag">EDA</span><span class="tag">Estatística descritiva/frequentista</span></div>
+  <h3>Estudo do perfil dos clientes</h3>
+  <p>Um banco selecionou clientes para uma campanha de venda de investimento. Analisei quem eram essas pessoas.</p>
+  <div class="card-tags"><span class="tag">Excel</span><span class="tag">Estatística descritiva</span></div>
   <div class="card-actions">
     <a class="btn btn-ghost btn-sm" href="projetos/perfil-clientes.html">Ver detalhes</a>
     <a class="card-link" href="https://github.com/viniciusguirra/Estudo-do-Perfil-dos-Clientes" target="_blank" rel="noopener">Ver código &rarr;</a>
@@ -179,8 +266,8 @@
     <div class="card-cat">People Analytics · Machine Learning</div>
     
   </div>
-  <h3>Qualidade na Central de Atendimento</h3>
-  <p>Modelo preditivo (CatBoost) para identificar os fatores mais associados ao bom desempenho de agentes de Contact Center.</p>
+  <h3>Qualidade na central de atendimento</h3>
+  <p>Modelo em CatBoost para descobrir o que os agentes de contact center com bom desempenho têm em comum.</p>
   <div class="card-tags"><span class="tag">Python</span><span class="tag">CatBoost</span><span class="tag">Scikit-learn</span><span class="tag">Shap</span></div>
   <div class="card-actions">
     <a class="btn btn-ghost btn-sm" href="projetos/qualidade-central-atendimento.html">Ver detalhes</a>
@@ -196,8 +283,8 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Dashboards</span>
-      <h2>BI aplicado a diferentes tipos de negócio.</h2>
-      <p>Painéis de e-commerce, logística, RH e saúde, construídos em projetos e estudos de caso.</p>
+      <h2>Painéis que desenvolvi.</h2>
+      <p>São de projetos e estudos de caso em e-commerce, logística, RH e saúde.</p>
       <button type="button" class="btn btn-ghost dash-toggle" id="dashToggle" aria-expanded="false" aria-controls="dashGrid">
         <span class="dash-toggle-label">Ver dashboards</span>
         <svg class="dash-toggle-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
@@ -209,7 +296,7 @@
     <img src="assets/dashboards/dashboard-ecommerce.jpg" alt="Dashboard E-commerce" loading="lazy">
   </div>
   <h3>Dashboard E-commerce</h3>
-  <p>Dashboard de e-commerce a partir da base pública da Olist: dataframes integrados, métricas e medidas em DAX, tratamento em Python e Power Query.</p>
+  <p>Desenvolvido com a base pública da Olist. Juntei as bases, tratei os dados em Python e Power Query e criei as medidas em DAX.</p>
 </div>
 
 <div class="dash-card reveal">
@@ -217,15 +304,15 @@
     <img src="assets/dashboards/analise-campanha.jpg" alt="Análise de Campanha" loading="lazy">
   </div>
   <h3>Análise de Campanha</h3>
-  <p>Dashboard no Looker Studio pra acompanhar campanhas de marketing ao longo do tempo, com filtros dinâmicos por campanha e período.</p>
+  <p>Painel no Looker Studio para acompanhar campanhas de marketing ao longo do tempo, com filtro por campanha e período.</p>
 </div>
 
 <div class="dash-card reveal">
   <div class="dash-thumb">
-    <img src="assets/dashboards/eleicoes-2020.jpg" alt="Eleições 2020 — Piemonte Norte da Bahia" loading="lazy">
+    <img src="assets/dashboards/eleicoes-2020.jpg" alt="Eleições 2020 no Piemonte Norte da Bahia" loading="lazy">
   </div>
-  <h3>Eleições 2020 — Piemonte Norte da Bahia</h3>
-  <p>Resultados das eleições de 2020 em 9 cidades da região, com votos de prefeito e vereador, zona urbana/rural e por local de votação.</p>
+  <h3>Eleições 2020 no Piemonte Norte da Bahia</h3>
+  <p>Votos para prefeito e vereador em 9 cidades da região, por zona urbana ou rural e por local de votação.</p>
 </div>
 
 <div class="dash-card reveal">
@@ -233,7 +320,7 @@
     <img src="assets/dashboards/people-analytics.jpg" alt="People Analytics" loading="lazy">
   </div>
   <h3>People Analytics</h3>
-  <p>Painel dinâmico com indicadores de força de trabalho: headcount, contratações, demissões, turnover e salário médio.</p>
+  <p>Número de funcionários, contratações, demissões, turnover e salário médio num painel só.</p>
 </div>
 
 <div class="dash-card reveal">
@@ -249,7 +336,7 @@
     <img src="assets/dashboards/financas-saude.jpg" alt="Finanças e Saúde" loading="lazy">
   </div>
   <h3>Finanças e Saúde</h3>
-  <p>Gestão financeira e operacional de atendimentos de fonoaudiologia, com dados anonimizados para preservar a privacidade dos pacientes.</p>
+  <p>Gestão financeira e operacional de atendimentos de fonoaudiologia. Os dados foram anonimizados para proteger os pacientes.</p>
 </div>
 
 <div class="dash-card reveal">
@@ -273,7 +360,7 @@
     <img src="assets/dashboards/turnover.jpg" alt="Turnover" loading="lazy">
   </div>
   <h3>Turnover</h3>
-  <p>Análise exploratória de dados de RH com foco em entender e reduzir o turnover de funcionários em uma empresa de tecnologia.</p>
+  <p>Análise exploratória de dados de RH para entender e reduzir a saída de funcionários numa empresa de tecnologia.</p>
 </div>
 
     </div>
@@ -284,35 +371,35 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Trajetória</span>
-      <h2>Experiência que conecta negócio, dados e automação.</h2>
+      <h2>Onde trabalhei.</h2>
     </div>
     <div class="timeline">
       <div class="timeline-item reveal">
-  <div class="timeline-date">Fev/2026 — Atual</div>
-  <h3>Consultor de Dados e Automação (Independente)</h3>
+  <div class="timeline-date">Fev/2026 – Atual</div>
+  <h3>Consultor de Dados e IA Aplicada (Independente)</h3>
   <div class="role-co">Data Verso</div>
-  <p class="desc">Agentes de IA por voz e texto, automação com n8n integrado a LLMs via MCP, e Claude Skills autorais.</p>
+  <p class="desc">Atendo uma consultoria de gestão pública. Desenvolvi um assistente com IA que cobre 50 municípios, o sistema de contratos, a integração com o WhatsApp oficial e o cálculo das receitas da educação.</p>
 </div>
 
 <div class="timeline-item reveal">
-  <div class="timeline-date">Set/2024 — Fev/2026</div>
+  <div class="timeline-date">Set/2024 – Fev/2026</div>
   <h3>Analista de Dados / Implementation Specialist</h3>
   <div class="role-co">Simetrik</div>
-  <p class="desc">ETL e conciliação financeira de alta criticidade para clientes como Hotmart e Casas Bahia, com integrações JSON para SAP.</p>
+  <p class="desc">Fui o ponto focal de uma plataforma global de produtos digitais na contabilização automática do extrato bancário, com lançamentos em JSON para o SAP. Também trabalhei com conciliação de cartão, Pix e boleto para delivery e varejo.</p>
 </div>
 
 <div class="timeline-item reveal">
-  <div class="timeline-date">Set/2023 — Set/2024</div>
+  <div class="timeline-date">Set/2023 – Set/2024</div>
   <h3>Analista de Dados (Freelancer)</h3>
   <div class="role-co">Data Verso</div>
-  <p class="desc">Dashboards e protótipos com Python, GCP, SQL e Power BI para clientes sem time de dados estruturado.</p>
+  <p class="desc">Desenvolvi consultas SQL em BigQuery e dashboards em Power BI para clientes que não tinham time de dados estruturado.</p>
 </div>
 
 <div class="timeline-item reveal">
-  <div class="timeline-date">Abr/2021 — Mai/2023</div>
+  <div class="timeline-date">Abr/2021 – Mai/2023</div>
   <h3>Senior People Analytics</h3>
   <div class="role-co">INTERA Talent Hacking</div>
-  <p class="desc">Recuperação de contas críticas, análise de métricas de funil de recrutamento e dashboards para liderança.</p>
+  <p class="desc">Trabalhei na recuperação de contas críticas, analisei métricas de funil de recrutamento e montei dashboards para a liderança.</p>
 </div>
 
     </div>
@@ -324,7 +411,7 @@
     <div class="cv-box reveal">
       <div>
         <h3>Currículo completo</h3>
-        <p>Versão em PDF/Word com experiência detalhada, formação e stack técnico.</p>
+        <p>PDF com a experiência detalhada, a formação e as ferramentas que uso.</p>
       </div>
       <a href="assets/curriculo-vinicius-guirra.pdf" class="btn btn-primary" download>Baixar currículo &darr;</a>
     </div>
@@ -335,7 +422,7 @@
   <div class="wrap">
     <div class="section-head reveal">
       <span class="eyebrow">Contato</span>
-      <h2>Vamos conversar.</h2>
+      <h2>Me chame no WhatsApp ou mande um e-mail.</h2>
     </div>
     <div class="contact-grid reveal">
       <a class="contact-card" href="https://wa.me/5574991577266" target="_blank" rel="noopener">
@@ -350,7 +437,7 @@
       </a>
       <a class="contact-card" href="https://www.linkedin.com/in/viniciusguirraanalistadedados/" target="_blank" rel="noopener">
         <div class="label">LinkedIn</div>
-        <div class="value">in/viniciusguirraanalistadedados</div>
+        <div class="value">Ver perfil &rarr;</div>
       </a>
       <a class="contact-card" href="https://github.com/viniciusguirra" target="_blank" rel="noopener">
         <div class="label">GitHub</div>
@@ -361,9 +448,11 @@
 </section>
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+    <img class="footer-logo" src="assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
   </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/agua.js"></script>
 </body>
 </html>

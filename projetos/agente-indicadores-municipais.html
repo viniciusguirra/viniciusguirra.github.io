@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Agente de Indicadores Municipais — Automação com n8n e LLM — Vinícius Guirra</title>
-<meta name="description" content="Pipeline de automação com IA para consultores de indicadores educacionais municipais: planilha bagunçada vira apresentação executiva em minutos.">
+<title>Agente de indicadores municipais · Vinícius Guirra</title>
+<meta name="description" content="Automação para consultores de indicadores educacionais. Eles sobem a planilha como ela veio da secretaria e recebem uma apresentação executiva em minutos.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DSMZDEGWZ"></script>
 <script>
@@ -16,12 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<canvas id="agua" aria-hidden="true"></canvas>
 <nav class="nav">
   <div class="wrap">
-    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <a href="../index.html" class="nav-logo"><img class="nav-logo-img" src="../assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="../assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     <div class="nav-links">
       <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
@@ -32,8 +34,8 @@
 <section class="detail-hero">
   <div class="wrap reveal in">
     <div class="card-cat">Automação · IA · n8n</div>
-    <h1>Agente de Indicadores Municipais — Automação com n8n e LLM</h1>
-    <div class="detail-meta"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">MCP</span><span class="tag">Groq (Llama 3.3)</span><span class="tag">Google Drive/Sheets/Slides API</span><span class="tag">Automação de ETL</span></div>
+    <h1>Agente de indicadores municipais</h1>
+    <div class="detail-meta"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">Groq (Llama 3.3)</span><span class="tag">Google Drive, Sheets e Slides</span></div>
     <div class="detail-actions"></div>
     
   </div>
@@ -44,34 +46,37 @@
     <div>
       <div class="detail-block reveal">
         <h2>O problema</h2>
-        <p>Consultores de indicadores municipais rodam entre prefeituras o dia inteiro, muitas vezes sem internet estável, e precisam entregar diagnósticos confiáveis para embasar pedido de recursos. O gargalo não é falta de dado, é o tempo para transformar planilha bagunçada em apresentação que um gestor entende de bate-olho.</p>
+        <p>Consultores de indicadores municipais passam o dia entre prefeituras, muitas vezes sem internet estável, e precisam entregar diagnósticos confiáveis para embasar pedido de recursos. Os dados eles já têm. O que demora é transformar uma planilha bagunçada numa apresentação que o gestor entenda rápido.</p>
       </div>
+      
       <div class="detail-block reveal">
-        <h2>O que foi construído</h2>
-        <ul><li>Consultor sobe o arquivo (CSV, XLSX ou JSON, em qualquer formato que a secretaria enviar) no Google Drive</li><li>4 workflows no n8n self-hosted (Docker), integrado a LLM via MCP: ingestão/normalização, geração de indicadores por componente curricular (Leitura, Matemática, Escrita, Fluência), relatório narrativo via Groq (Llama 3.3), e apresentação executiva via Google Slides API com template de 60 placeholders</li><li>Cada etapa tem validação determinística: a IA não inventa número, só narra o que já foi calculado</li></ul>
+        <h2>O que foi desenvolvido</h2>
+        <ul><li>O consultor envia a planilha pelo Google Drive</li><li>A automação calcula os indicadores e monta o relatório e a apresentação</li><li>A IA só escreve o texto, com os números já calculados</li></ul>
       </div>
       <div class="detail-block reveal">
         <h2>Resultados</h2>
-        <ul><li>Migração de n8n Cloud para Docker após crashes de memória em lotes grandes</li><li>Resolução de bugs de fragmentação de credenciais e rate limit do Groq</li><li>Troca de arquitetura de AI Agent para Basic LLM Chain para contornar limitação de rate limit: decisão de engenharia, não só configuração</li></ul>
+        <ul><li>A apresentação fica pronta em minutos</li><li>Aceita a planilha no formato que a secretaria enviar</li></ul>
         
       </div>
       <div class="callout reveal">
-        <div class="callout-label">Aprendizado principal</div>
-        <p>Separar 'cálculo determinístico' de 'narrativa gerada por IA' em etapas distintas do workflow é o que garante que o relatório final nunca tenha um número inventado pela IA.</p>
+        <div class="callout-label">O que aprendi</div>
+        <p>Deixei o cálculo separado do texto da IA, para ela não colocar um número inventado no relatório.</p>
       </div>
     </div>
     <aside class="detail-side reveal">
-      <h3>Stack técnica</h3>
-      <div class="tag-row"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">MCP</span><span class="tag">Groq (Llama 3.3)</span><span class="tag">Google Drive/Sheets/Slides API</span><span class="tag">Automação de ETL</span></div>
-      <p class="no-repo-note">Projeto de consultoria — o workflow roda em infraestrutura própria e não tem repositório de código público (é configuração de n8n, não um app tradicional).</p>
+      <h3>Ferramentas</h3>
+      <div class="tag-row"><span class="tag">n8n</span><span class="tag">Docker</span><span class="tag">Groq (Llama 3.3)</span><span class="tag">Google Drive, Sheets e Slides</span></div>
+      <p class="no-repo-note">Projeto de consultoria, sem repositório público.</p>
     </aside>
   </div>
 </section>
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+    <img class="footer-logo" src="../assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/agua.js"></script>
 </body>
 </html>

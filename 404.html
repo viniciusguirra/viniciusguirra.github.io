@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Página não encontrada — Vinícius Guirra</title>
+<title>Página não encontrada · Vinícius Guirra</title>
 <meta name="description" content="Página não encontrada.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DSMZDEGWZ"></script>
@@ -16,12 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+<canvas id="agua" aria-hidden="true"></canvas>
 <nav class="nav">
   <div class="wrap">
-    <a href="index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <a href="index.html" class="nav-logo"><img class="nav-logo-img" src="assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     <div class="nav-links">
       <a href="#sobre">Sobre</a>
@@ -37,15 +39,17 @@
 <section style="padding:140px 0; text-align:center;">
   <div class="wrap reveal in">
     <h1>404</h1>
-    <p class="hero-desc" style="margin:20px auto;">Essa página não existe (ou mudou de endereço).</p>
+    <p class="hero-desc" style="margin:20px auto;">Essa página não existe ou mudou de endereço.</p>
     <a href="index.html" class="btn btn-primary">Voltar ao portfólio</a>
   </div>
 </section>
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+    <img class="footer-logo" src="assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
   </div>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/agua.js"></script>
 </body>
 </html>

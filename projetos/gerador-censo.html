@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador do Censo Escolar por município · Vinícius Guirra</title>
+<meta name="description" content="Pega os relatórios do Censo Escolar de cada escola e monta as planilhas de cálculo do município. Os números passam por uma conferência separada antes da entrega.">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6DSMZDEGWZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6DSMZDEGWZ');
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<canvas id="agua" aria-hidden="true"></canvas>
+<nav class="nav">
+  <div class="wrap">
+    <a href="../index.html" class="nav-logo"><img class="nav-logo-img" src="../assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="../assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
+    <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links">
+      <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
+    </div>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="wrap reveal in">
+    <div class="card-cat">Dados · Python · Excel</div>
+    <h1>Gerador do Censo Escolar por município</h1>
+    <div class="detail-meta"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Excel</span></div>
+    <div class="detail-actions"></div>
+    <div class="disclaimer">Cliente: consultoria de gestão pública que atende dezenas de municípios. Nome, regras de negócio e dados do cliente não aparecem nesta página.</div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap detail-body">
+    <div>
+      <div class="detail-block reveal">
+        <h2>O problema</h2>
+        <p>As planilhas de matrículas que embasam a receita eram montadas à mão, escola por escola, para cada município. Os arquivos exportados vinham com defeito, como campo em branco e arquivo na pasta errada. O modelo da planilha também tinha fórmulas contando a menos.</p>
+      </div>
+      
+      
+      <div class="detail-block reveal">
+        <h2>Resultados</h2>
+        <ul><li>Planilhas de 47 municípios geradas</li><li>Nenhuma diferença nos municípios que passaram pela conferência</li><li>Corrigi as fórmulas do modelo antes de automatizar</li><li>Funciona como um programa comum do Windows, sem precisar saber programar</li></ul>
+        <div class="stat-grid"><div class="stat-box"><div class="num">47</div><div class="lbl">municípios gerados</div></div><div class="stat-box"><div class="num">0</div><div class="lbl">diferenças na conferência</div></div></div>
+      </div>
+      <div class="callout reveal">
+        <div class="callout-label">O que aprendi</div>
+        <p>Se eu tivesse automatizado a planilha como ela veio, teria espalhado o erro das fórmulas para todos os municípios.</p>
+      </div>
+    </div>
+    <aside class="detail-side reveal">
+      <h3>Ferramentas</h3>
+      <div class="tag-row"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">Excel</span></div>
+      <p class="no-repo-note">Sistema de cliente, em uso. O repositório é privado.</p>
+    </aside>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <img class="footer-logo" src="../assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+<script src="../js/agua.js"></script>
+</body>
+</html>

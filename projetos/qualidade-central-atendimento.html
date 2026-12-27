@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Qualidade na Central de Atendimento — Vinícius Guirra</title>
-<meta name="description" content="Modelo preditivo (CatBoost) para identificar os fatores mais associados ao bom desempenho de agentes de Contact Center.">
+<title>Qualidade na central de atendimento · Vinícius Guirra</title>
+<meta name="description" content="Modelo em CatBoost para descobrir o que os agentes de contact center com bom desempenho têm em comum.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DSMZDEGWZ"></script>
 <script>
@@ -16,12 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<canvas id="agua" aria-hidden="true"></canvas>
 <nav class="nav">
   <div class="wrap">
-    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <a href="../index.html" class="nav-logo"><img class="nav-logo-img" src="../assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="../assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     <div class="nav-links">
       <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
@@ -32,7 +34,7 @@
 <section class="detail-hero">
   <div class="wrap reveal in">
     <div class="card-cat">People Analytics · Machine Learning</div>
-    <h1>Qualidade na Central de Atendimento</h1>
+    <h1>Qualidade na central de atendimento</h1>
     <div class="detail-meta"><span class="tag">Python</span><span class="tag">CatBoost</span><span class="tag">Scikit-learn</span><span class="tag">Shap</span><span class="tag">Statsmodels</span></div>
     <div class="detail-actions"><a class="btn btn-primary" href="https://github.com/viniciusguirra/Qualidade-na-Central-de-Atendimento" target="_blank" rel="noopener">Ver código no GitHub</a></div>
     <div class="disclaimer">Realizado em parceria com a Escola de Dados Preditiva.ai.</div>
@@ -44,24 +46,25 @@
     <div>
       <div class="detail-block reveal">
         <h2>O problema</h2>
-        <p>Uma empresa de Contact Center queria entender quais características dos agentes contratados (coletadas via Survey Monkey no processo seletivo) estão mais associadas a bom desempenho seis meses depois, para melhorar recrutamento e treinamento.</p>
+        <p>Uma empresa de contact center aplicava um questionário no Survey Monkey durante o processo seletivo. Ela queria saber quais respostas estavam mais associadas a bom desempenho seis meses depois, para melhorar o recrutamento e o treinamento.</p>
       </div>
+      
       <div class="detail-block reveal">
-        <h2>O que foi construído</h2>
-        <ul><li>ETL dos dados de survey de contratação</li><li>Modelagem preditiva com CatBoost, avaliada por Accuracy, ROC AUC, Precision, Recall e F1</li><li>Interpretação de importância de variáveis com Shap</li></ul>
+        <h2>O que foi desenvolvido</h2>
+        <ul><li>Tratamento dos dados do questionário de contratação</li><li>Modelo em CatBoost para prever o desempenho</li><li>Análise do que mais pesou em cada previsão, com Shap</li></ul>
       </div>
       <div class="detail-block reveal">
         <h2>Resultados</h2>
-        <ul><li>ROC AUC de 72,78% e F1 Score de 73,26%</li><li>Disponibilidade para trabalho remoto e experiência prévia com vendas entre as variáveis mais associadas a bom desempenho</li><li>Recomendações concretas de ajuste no processo de recrutamento e treinamento</li></ul>
+        <ul><li>ROC AUC de 72,78% e F1 Score de 73,26%</li><li>Disponibilidade para trabalho remoto e experiência prévia com vendas ficaram entre as variáveis mais associadas a bom desempenho</li><li>Recomendações de ajuste no recrutamento e no treinamento</li></ul>
         <div class="stat-grid"><div class="stat-box"><div class="num">72,78%</div><div class="lbl">ROC AUC</div></div><div class="stat-box"><div class="num">73,26%</div><div class="lbl">F1 Score</div></div></div>
       </div>
       <div class="callout reveal">
-        <div class="callout-label">Aprendizado principal</div>
-        <p>Shap foi o que tornou o modelo defensável pro time de RH. Não bastava prever, precisava explicar por que cada variável pesava na decisão de contratação.</p>
+        <div class="callout-label">O que aprendi</div>
+        <p>O RH ia querer saber por que cada variável pesava na contratação, e só a previsão não respondia isso. Com o Shap eu consegui explicar.</p>
       </div>
     </div>
     <aside class="detail-side reveal">
-      <h3>Stack técnica</h3>
+      <h3>Ferramentas</h3>
       <div class="tag-row"><span class="tag">Python</span><span class="tag">CatBoost</span><span class="tag">Scikit-learn</span><span class="tag">Shap</span><span class="tag">Statsmodels</span></div>
       <h3>Repositório</h3>
       <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/viniciusguirra/Qualidade-na-Central-de-Atendimento</p>
@@ -70,9 +73,11 @@
 </section>
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+    <img class="footer-logo" src="../assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/agua.js"></script>
 </body>
 </html>

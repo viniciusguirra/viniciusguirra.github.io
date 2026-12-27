@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Guirra Solution — Plataforma de Conciliação Financeira — Vinícius Guirra</title>
-<meta name="description" content="Pipeline Python que concilia 4 bases de meios de pagamento em 11 módulos, com dashboard interativo e relatório executivo.">
+<title>Guirra Solution, plataforma de conciliação financeira · Vinícius Guirra</title>
+<meta name="description" content="Projeto em Python que concilia 4 bases de meios de pagamento e gera um dashboard e um relatório.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DSMZDEGWZ"></script>
 <script>
@@ -16,12 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<canvas id="agua" aria-hidden="true"></canvas>
 <nav class="nav">
   <div class="wrap">
-    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <a href="../index.html" class="nav-logo"><img class="nav-logo-img" src="../assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="../assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     <div class="nav-links">
       <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
@@ -32,10 +34,10 @@
 <section class="detail-hero">
   <div class="wrap reveal in">
     <div class="card-cat">Fintech · Conciliação Financeira</div>
-    <h1>Guirra Solution — Plataforma de Conciliação Financeira</h1>
+    <h1>Guirra Solution, plataforma de conciliação financeira</h1>
     <div class="detail-meta"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">openpyxl</span><span class="tag">Chart.js</span><span class="tag">ETL</span><span class="tag">Conciliação Financeira</span></div>
     <div class="detail-actions"><a class="btn btn-primary" href="https://github.com/viniciusguirra/guirra-solution" target="_blank" rel="noopener">Ver código no GitHub</a></div>
-    <div class="disclaimer">Dados fictícios, gerados só para fins de estudo. Nenhum dado real foi usado.</div>
+    <div class="disclaimer">Dados fictícios, gerados só para estudo. Nenhum dado real foi usado.</div>
   </div>
 </section>
 
@@ -44,24 +46,25 @@
     <div>
       <div class="detail-block reveal">
         <h2>O problema</h2>
-        <p>Simular, do zero, a operação de conciliação de uma adquirente de meios de pagamento: cruzar transações entre o sistema interno (ERP) e o extrato da adquirente, calcular MDR contratado vs. cobrado, monitorar chargebacks e aging de disputas, e calcular recebíveis líquidos. Tudo isso em 4 bases com formatos e granularidades diferentes.</p>
+        <p>Eu quis simular a conciliação de uma empresa de meios de pagamento: comparar as vendas do sistema interno com o extrato, a taxa contratada com a cobrada, acompanhar as contestações e calcular o valor a receber.</p>
       </div>
+      
       <div class="detail-block reveal">
-        <h2>O que foi construído</h2>
-        <ul><li>11 módulos de conciliação (M01–M11), cada um com chave primária e secundária de cruzamento e tolerância de divergência definida</li><li>Dicionário de MDR, tarifas e códigos de chargeback centralizado (M00)</li><li>Pipeline orquestrador em Python/Pandas que gera Excel com 20 abas formatadas</li><li>Dashboard interativo em HTML/CSS/JS puro (Chart.js), 8 abas temáticas, sem necessidade de servidor</li><li>Relatório executivo com achados priorizados (crítico/alto/médio) e ação recomendada por item</li></ul>
+        <h2>O que foi desenvolvido</h2>
+        <ul><li>11 módulos de conciliação em Python</li><li>Uma planilha Excel com 20 abas</li><li>Dashboard interativo com 8 abas</li><li>Relatório com os problemas por prioridade e uma ação recomendada para cada um</li></ul>
       </div>
       <div class="detail-block reveal">
         <h2>Resultados</h2>
-        <ul><li>83.853 registros processados em 4 bases simultâneas</li><li>R$ 1.494.481,18 em TPV conciliado</li><li>Taxa de conciliação de 91,6% no módulo principal (M01)</li><li>R$ 500.764,72 em recebíveis líquidos calculados automaticamente</li><li>2.971 chargebacks com prazo vencido identificados como ponto crítico de atenção</li></ul>
-        <div class="stat-grid"><div class="stat-box"><div class="num">83.853</div><div class="lbl">registros processados</div></div><div class="stat-box"><div class="num">R$ 1,49M</div><div class="lbl">TPV conciliado</div></div><div class="stat-box"><div class="num">91,6%</div><div class="lbl">taxa de conciliação (M01)</div></div><div class="stat-box"><div class="num">11</div><div class="lbl">módulos de conciliação</div></div></div>
+        <ul><li>83.853 registros processados nas 4 bases</li><li>R$ 1.494.481,18 em vendas analisadas</li><li>Taxa de conciliação de 91,6% no módulo principal</li><li>R$ 500.764,72 em valores a receber calculados</li><li>2.971 contestações com prazo vencido, marcadas como ponto crítico</li></ul>
+        <div class="stat-grid"><div class="stat-box"><div class="num">83.853</div><div class="lbl">registros processados</div></div><div class="stat-box"><div class="num">R$ 1,49M</div><div class="lbl">em vendas analisadas</div></div><div class="stat-box"><div class="num">91,6%</div><div class="lbl">taxa de conciliação</div></div><div class="stat-box"><div class="num">11</div><div class="lbl">módulos de conciliação</div></div></div>
       </div>
       <div class="callout reveal">
-        <div class="callout-label">Aprendizado principal</div>
-        <p>A chave de conciliação teve que ser por par de bases, não uma chave única global. Foi isso que resolveu divergências de granularidade que uma junção simples não pegaria.</p>
+        <div class="callout-label">O que aprendi</div>
+        <p>Cada par de bases precisou de uma regra própria de comparação. Com uma regra só para todas, alguma divergência passaria.</p>
       </div>
     </div>
     <aside class="detail-side reveal">
-      <h3>Stack técnica</h3>
+      <h3>Ferramentas</h3>
       <div class="tag-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">openpyxl</span><span class="tag">Chart.js</span><span class="tag">ETL</span><span class="tag">Conciliação Financeira</span></div>
       <h3>Repositório</h3>
       <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/viniciusguirra/guirra-solution</p>
@@ -70,9 +73,11 @@
 </section>
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+    <img class="footer-logo" src="../assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/agua.js"></script>
 </body>
 </html>

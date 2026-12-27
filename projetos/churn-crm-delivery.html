@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Análise de Churn — CRM de App de Delivery — Vinícius Guirra</title>
-<meta name="description" content="Pipeline de SQL a modelo preditivo de Churn, com dashboard interativo em Streamlit para apresentação dos resultados.">
+<title>Análise de churn no CRM de um app de delivery · Vinícius Guirra</title>
+<meta name="description" content="Análise e modelo para prever quais clientes param de usar o app, com os resultados num dashboard.">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6DSMZDEGWZ"></script>
 <script>
@@ -16,12 +16,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
+<canvas id="agua" aria-hidden="true"></canvas>
 <nav class="nav">
   <div class="wrap">
-    <a href="../index.html" class="nav-logo">Vinícius <span>Guirra</span></a>
+    <a href="../index.html" class="nav-logo"><img class="nav-logo-img" src="../assets/vg-simbolo.svg" alt="" width="46" height="44"><img class="nav-logo-nome" src="../assets/vg-nome.svg" alt="Vinícius Guirra" width="146" height="17"></a>
     <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
     <div class="nav-links">
       <a href="../index.html" class="back">&larr; Voltar ao portfólio</a>
@@ -32,7 +34,7 @@
 <section class="detail-hero">
   <div class="wrap reveal in">
     <div class="card-cat">Data Science · Churn</div>
-    <h1>Análise de Churn — CRM de App de Delivery</h1>
+    <h1>Análise de churn no CRM de um app de delivery</h1>
     <div class="detail-meta"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Scikit-learn</span><span class="tag">Plotly</span><span class="tag">Streamlit</span><span class="tag">Sweetviz</span></div>
     <div class="detail-actions"><a class="btn btn-primary" href="https://github.com/viniciusguirra/churn_crm_analise" target="_blank" rel="noopener">Ver código no GitHub</a></div>
     
@@ -44,24 +46,25 @@
     <div>
       <div class="detail-block reveal">
         <h2>O problema</h2>
-        <p>Entender por que clientes deixam de usar um app de delivery, a partir de dados transacionais e de cadastro, e construir um modelo capaz de estimar a probabilidade de Churn.</p>
+        <p>Por que os clientes param de usar um app de delivery? Usei dados de compras e de cadastro para investigar isso e montar um modelo que estima a chance de cada cliente sair.</p>
       </div>
+      
       <div class="detail-block reveal">
-        <h2>O que foi construído</h2>
-        <ul><li>Conexão via DBeaver, join de fato_churn e dim_clientes, limpeza e criação de variáveis (ex: dias_sem_transacionar)</li><li>Análise exploratória com Plotly Express e visualização prévia com Sweetviz</li><li>Análise de Information Value no Excel para medir influência de cada variável no Churn</li><li>Modelo de Regressão Logística com Scikit-learn, avaliado por acurácia, matriz de confusão e relatório de classificação</li><li>Dashboard interativo em Streamlit para apresentar os resultados de forma navegável</li></ul>
+        <h2>O que foi desenvolvido</h2>
+        <ul><li>Consulta e limpeza dos dados em SQL e Python</li><li>Análise exploratória com gráficos</li><li>Modelo de regressão logística para prever a saída de clientes</li><li>Dashboard em Streamlit para navegar pelos resultados</li></ul>
       </div>
       <div class="detail-block reveal">
         <h2>Resultados</h2>
-        <ul><li>Pipeline completo, do SQL bruto ao dashboard, documentado e reprodutível</li><li>Identificação de dias_sem_transacionar como variável de maior poder preditivo</li></ul>
+        <ul><li>Projeto completo e documentado, da consulta ao dashboard</li><li>O tempo sem comprar foi o que mais ajudou a prever a saída</li></ul>
         
       </div>
       <div class="callout reveal">
-        <div class="callout-label">Aprendizado principal</div>
-        <p>Information Value calculado antes de qualquer modelagem evita gastar tempo treinando modelo em cima de variável que não carrega sinal nenhum sobre o problema.</p>
+        <div class="callout-label">O que aprendi</div>
+        <p>Medir o peso de cada variável antes de treinar o modelo me poupou de usar dado que não dizia nada sobre o problema.</p>
       </div>
     </div>
     <aside class="detail-side reveal">
-      <h3>Stack técnica</h3>
+      <h3>Ferramentas</h3>
       <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Scikit-learn</span><span class="tag">Plotly</span><span class="tag">Streamlit</span><span class="tag">Sweetviz</span></div>
       <h3>Repositório</h3>
       <p style="color:var(--text-2);font-size:0.9rem;margin-bottom:16px;">github.com/viniciusguirra/churn_crm_analise</p>
@@ -70,9 +73,11 @@
 </section>
 <footer>
   <div class="wrap">
-    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Feito com HTML, CSS e um pouco de céu do sertão.</p>
+    <img class="footer-logo" src="../assets/vg-logo.svg" alt="Vinícius Guirra, Inteligência Aplicada" width="230" height="180" loading="lazy">
+    <p>&copy; 2026 Vinícius Guirra Oliveira &middot; Desenvolvido em Senhor do Bonfim, Bahia.</p>
   </div>
 </footer>
 <script src="../js/main.js"></script>
+<script src="../js/agua.js"></script>
 </body>
 </html>

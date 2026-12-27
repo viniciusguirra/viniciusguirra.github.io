@@ -1,38 +1,38 @@
 /* ============================================================
    Vinícius Guirra — Portfólio
-   Design system: "Céu do luar nordestino" — navy + starlight
+   Paleta da logo VG: azul-noite #020d19, creme #f6ece2, laranja #d2682c
    ============================================================ */
 
 :root {
-  /* Nocturnal navy base */
-  --bg-0: #080d1f;
-  --bg-1: #0b132b;
-  --bg-2: #1c2541;
-  --bg-3: #232f52;
+  /* Azul-noite do fundo da logo */
+  --bg-0: #020d19;
+  --bg-1: #04121f;
+  --bg-2: #0a1c2c;
+  --bg-3: #12283b;
 
-  /* Luar / starlight accents */
-  --accent: #4cc9f0;
-  --accent-soft: #7dd8f5;
-  --accent-silver: #c7d4e8;
-  --accent-warm: #f2b880; /* subtle warm ember, sertão dusk */
+  /* Laranja e creme da logo */
+  --accent: #d2682c;
+  --accent-soft: #e98a4f;
+  --accent-silver: #f6ece2;
+  --accent-warm: #e8c3a5; /* areia, entre o creme e o laranja */
 
   /* Text */
-  --text-0: #f3f6fc;
-  --text-1: #cfd8ea;
-  --text-2: #8d9ac2;
-  --text-3: #7885a8;
+  --text-0: #f6ece2;
+  --text-1: #ddd5cc;
+  --text-2: #b0aba6;
+  --text-3: #918e8b;
 
   /* Glass / borders */
-  --glass-bg: rgba(28, 37, 65, 0.55);
-  --glass-border: rgba(199, 212, 232, 0.12);
-  --glass-border-hover: rgba(76, 201, 240, 0.45);
+  --glass-bg: rgba(14, 32, 48, 0.55);
+  --glass-border: rgba(246, 236, 226, 0.12);
+  --glass-border-hover: rgba(210, 104, 44, 0.45);
 
   --radius-lg: 20px;
   --radius-md: 14px;
   --radius-sm: 8px;
 
-  --shadow-glow: 0 0 40px rgba(76, 201, 240, 0.08);
-  --shadow-card: 0 12px 30px rgba(3, 6, 16, 0.45);
+  --shadow-glow: 0 0 40px rgba(210, 104, 44, 0.08);
+  --shadow-card: 0 12px 30px rgba(0, 5, 10, 0.45);
 
   --font-head: "Space Grotesk", "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
@@ -61,9 +61,9 @@ body::before {
   inset: 0;
   z-index: -2;
   background:
-    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(76, 201, 240, 0.10), transparent 60%),
-    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(242, 184, 128, 0.06), transparent 55%),
-    radial-gradient(ellipse 800px 700px at 50% 120%, rgba(76, 201, 240, 0.07), transparent 60%),
+    radial-gradient(ellipse 900px 600px at 15% -10%, rgba(210, 104, 44, 0.10), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 10%, rgba(232, 195, 165, 0.06), transparent 55%),
+    radial-gradient(ellipse 800px 700px at 50% 120%, rgba(210, 104, 44, 0.07), transparent 60%),
     linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 40%, var(--bg-2) 100%);
 }
 
@@ -109,7 +109,7 @@ ul { list-style: none; }
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(8, 13, 31, 0.72);
+  background: rgba(2, 13, 25, 0.72);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--glass-border);
 }
@@ -127,6 +127,10 @@ ul { list-style: none; }
   letter-spacing: 0.01em;
 }
 .nav-logo span { color: var(--accent); }
+.nav-logo { display: inline-flex; align-items: center; gap: 10px; }
+.nav-logo-img { height: 44px; width: auto; }
+.nav-logo-nome { height: 17px; width: auto; }
+.footer-logo { width: 200px; height: auto; margin: 0 auto 22px; }
 .nav-links {
   display: flex;
   gap: 30px;
@@ -162,7 +166,7 @@ ul { list-style: none; }
     left: 0;
     right: 0;
     flex-direction: column;
-    background: rgba(8, 13, 31, 0.97);
+    background: rgba(2, 13, 25, 0.97);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--glass-border);
     padding: 20px 28px 28px;
@@ -194,11 +198,11 @@ ul { list-style: none; }
   cursor: pointer;
 }
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), #2f8fc7);
-  color: #04121f;
-  box-shadow: 0 8px 24px rgba(76, 201, 240, 0.25);
+  background: linear-gradient(135deg, var(--accent), #e07a3c);
+  color: #020d19;
+  box-shadow: 0 8px 24px rgba(210, 104, 44, 0.25);
 }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(76, 201, 240, 0.35); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(210, 104, 44, 0.35); }
 .btn-ghost {
   background: var(--glass-bg);
   color: var(--text-0);
@@ -292,8 +296,8 @@ h1 .accent { color: var(--accent); }
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: radial-gradient(circle at 50% 45%,
-      rgba(76, 201, 240, 0.30) 0%,
-      rgba(76, 201, 240, 0.12) 42%,
+      rgba(210, 104, 44, 0.30) 0%,
+      rgba(210, 104, 44, 0.12) 42%,
       transparent 70%);
   filter: blur(4px);
   animation: pf-halo 6s ease-in-out infinite;
@@ -305,14 +309,14 @@ h1 .accent { color: var(--accent); }
   border-radius: 50%;
   background: conic-gradient(from 0deg,
       transparent 0deg,
-      rgba(76, 201, 240, 0) 190deg,
-      rgba(76, 201, 240, 0.85) 292deg,
-      rgba(199, 212, 232, 0.95) 334deg,
-      rgba(242, 184, 128, 0.55) 352deg,
+      rgba(210, 104, 44, 0) 190deg,
+      rgba(210, 104, 44, 0.85) 292deg,
+      rgba(246, 236, 226, 0.95) 334deg,
+      rgba(232, 195, 165, 0.55) 352deg,
       transparent 360deg);
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
           mask: radial-gradient(farthest-side, transparent calc(100% - 9px), #000 calc(100% - 8px));
-  filter: drop-shadow(0 0 7px rgba(76, 201, 240, 0.55));
+  filter: drop-shadow(0 0 7px rgba(210, 104, 44, 0.55));
   animation: pf-spin 7s linear infinite;
   pointer-events: none;
 }
@@ -320,7 +324,7 @@ h1 .accent { color: var(--accent); }
   position: absolute;
   left: 50%;
   top: 50%;
-  border: 1px dashed rgba(199, 212, 232, 0.16);
+  border: 1px dashed rgba(246, 236, 226, 0.16);
   border-radius: 50%;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -329,7 +333,7 @@ h1 .accent { color: var(--accent); }
 .hero-photo-stage .orbit-2 {
   width: 144%; height: 144%;
   animation: pf-spin 40s linear infinite reverse;
-  border-color: rgba(199, 212, 232, 0.10);
+  border-color: rgba(246, 236, 226, 0.10);
 }
 .hero-photo-stage .star {
   position: absolute;
@@ -344,13 +348,13 @@ h1 .accent { color: var(--accent); }
   height: var(--size, 248px);
   border-radius: 50%;
   object-fit: cover;
-  border: 2px solid rgba(76, 201, 240, 0.42);
+  border: 2px solid rgba(210, 104, 44, 0.42);
   /* borda de luz de um lado só = leve efeito de lua crescente */
   box-shadow:
-    inset 26px 2px 40px -20px rgba(199, 212, 232, 0.55),
-    inset -18px -6px 34px -22px rgba(3, 6, 16, 0.7),
-    0 0 0 6px rgba(76, 201, 240, 0.06),
-    0 16px 44px rgba(3, 6, 16, 0.55);
+    inset 26px 2px 40px -20px rgba(246, 236, 226, 0.55),
+    inset -18px -6px 34px -22px rgba(0, 5, 10, 0.7),
+    0 0 0 6px rgba(210, 104, 44, 0.06),
+    0 16px 44px rgba(0, 5, 10, 0.55);
 }
 .hero-photo-stage:hover .sweep   { animation-duration: 2.6s; }
 .hero-photo-stage:hover .halo    { animation-duration: 3s; }
@@ -370,8 +374,8 @@ h1 .accent { color: var(--accent); }
   font-size: 0.78rem;
   font-weight: 600;
   color: var(--accent);
-  background: rgba(76, 201, 240, 0.1);
-  border: 1px solid rgba(76, 201, 240, 0.3);
+  background: rgba(210, 104, 44, 0.1);
+  border: 1px solid rgba(210, 104, 44, 0.3);
   padding: 6px 14px;
   border-radius: 999px;
   margin-bottom: 16px;
@@ -409,7 +413,7 @@ section { padding: 90px 0; }
 }
 .section-head p { margin-top: 14px; color: var(--text-2); font-size: 1.02rem; }
 
-.section-alt { background: rgba(11, 19, 43, 0.5); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
+.section-alt { background: rgba(3, 15, 27, 0.5); border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); }
 
 /* ---------- Sobre ---------- */
 .about-body p { color: var(--text-2); font-size: 1.02rem; max-width: 68ch; margin-bottom: 16px; }
@@ -537,8 +541,8 @@ section { padding: 90px 0; }
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--accent-warm);
-  background: rgba(242, 184, 128, 0.12);
-  border: 1px solid rgba(242, 184, 128, 0.3);
+  background: rgba(232, 195, 165, 0.12);
+  border: 1px solid rgba(232, 195, 165, 0.3);
   padding: 3px 10px;
   border-radius: 999px;
 }
@@ -583,7 +587,7 @@ section { padding: 90px 0; }
   border-radius: 50%;
   background: var(--bg-1);
   border: 2px solid var(--accent);
-  box-shadow: 0 0 10px rgba(76,201,240,0.5);
+  box-shadow: 0 0 10px rgba(210,104,44,0.5);
 }
 .timeline-date { font-size: 0.8rem; color: var(--accent-soft); font-weight: 600; letter-spacing: 0.02em; margin-bottom: 4px; }
 .timeline-item h3 { font-family: var(--font-head); color: var(--text-0); font-size: 1.1rem; margin-bottom: 6px; }
@@ -625,8 +629,8 @@ section { padding: 90px 0; }
   border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
   color: var(--accent);
-  background: rgba(76, 201, 240, 0.1);
-  border: 1px solid rgba(76, 201, 240, 0.25);
+  background: rgba(210, 104, 44, 0.1);
+  border: 1px solid rgba(210, 104, 44, 0.25);
   margin-bottom: 14px;
 }
 .contact-card .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); font-weight: 700; margin-bottom: 8px; }
@@ -680,8 +684,8 @@ footer p { color: var(--text-3); font-size: 0.84rem; }
   background: var(--accent);
 }
 .callout {
-  background: linear-gradient(135deg, rgba(76,201,240,0.08), rgba(76,201,240,0.02));
-  border: 1px solid rgba(76,201,240,0.25);
+  background: linear-gradient(135deg, rgba(210,104,44,0.08), rgba(210,104,44,0.02));
+  border: 1px solid rgba(210,104,44,0.25);
   border-left: 3px solid var(--accent);
   border-radius: var(--radius-md);
   padding: 18px 22px;
@@ -727,8 +731,8 @@ footer p { color: var(--text-3); font-size: 0.84rem; }
 .disclaimer {
   font-size: 0.82rem;
   color: var(--accent-warm);
-  background: rgba(242,184,128,0.08);
-  border: 1px solid rgba(242,184,128,0.25);
+  background: rgba(232,195,165,0.08);
+  border: 1px solid rgba(232,195,165,0.25);
   border-radius: var(--radius-sm);
   padding: 10px 14px;
   margin-top: 16px;
@@ -758,3 +762,21 @@ footer p { color: var(--text-3); font-size: 0.84rem; }
   .hero-photo-inner { transform: none !important; }
   .reveal { transition: none; }
 }
+
+/* ---------- Fluxo da arquitetura (paginas de projeto) ---------- */
+.flow { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 10px; margin-top: 12px; }
+.detail-block .flow li { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 12px 14px; margin: 0; color: var(--text-1); font-size: 0.9rem; line-height: 1.4; }
+.detail-block .flow li::before { content: none; display: none; }
+.flow .flow-n { display: block; font-family: var(--font-head); font-weight: 700; color: var(--accent); font-size: 0.8rem; margin-bottom: 4px; }
+
+/* as órbitas do retrato passavam da borda no celular */
+.hero { overflow-x: clip; }
+
+/* texto sobre a luz: um tom mais claro para manter o contraste */
+.hero-desc, .detail-block p, .detail-block li { color: #cbc4bc; }
+
+/* ---------- Reflexo da água (js/agua.js) ---------- */
+#agua { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+/* laranja em letra pequena: tom mais claro para ler bem */
+.eyebrow, .card-cat, .card-link, .pill, .callout-label, .nav-links a.back, .role-co, .timeline-date, .flow-n { color: var(--accent-soft); }
